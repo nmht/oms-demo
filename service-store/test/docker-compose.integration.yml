@@ -1,0 +1,19 @@
+services:
+  mongo-store-test:
+    image: mongo:6.0-jammy
+    container_name: mongo-store-test
+    ports:
+      - "27099:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+    command:
+      [
+        "mongod",
+        "--bind_ip_all",
+        "--auth",
+        "--quiet",
+        "--setParameter",
+        "logComponentVerbosity={storage: {journal: 0}}",
+      ]
+

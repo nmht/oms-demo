@@ -1,0 +1,227 @@
+<!-- Page Header -->
+<div class="page-header">
+  <div>
+    <h2 class="page-title">
+      Welcome back, {{ currentUser ? currentUser.firstName : "Json Taylor" }}!
+    </h2>
+    <p class="page-subtitle">
+      Track your sales activity, leads and deals here.
+    </p>
+  </div>
+  <div class="header-actions">
+    <button nz-button nzType="primary" class="filter-btn">
+      <span nz-icon nzType="filter"></span>
+      Filters
+    </button>
+    <button nz-button>
+      <span nz-icon nzType="export"></span>
+      Export
+    </button>
+  </div>
+</div>
+
+<div nz-row [nzGutter]="[24, 24]">
+  <!-- Left Column -->
+  <div nz-col [nzXl]="16" [nzLg]="24">
+    <div nz-row [nzGutter]="[24, 24]">
+      <!-- Target Card -->
+      <div nz-col [nzXl]="8" [nzLg]="24">
+        <div class="app-card target-card">
+          <h3>Your target is incomplete</h3>
+          <p>
+            You have completed 48% of the given target, you can also check your
+            status.
+          </p>
+          <div class="progress-circle">
+            <nz-progress
+              nzType="dashboard"
+              [nzPercent]="48"
+              [nzWidth]="80"
+            ></nz-progress>
+          </div>
+          <a href="#">Click here</a>
+        </div>
+      </div>
+      <!-- Stat Cards -->
+      <div nz-col [nzXl]="16" [nzLg]="24">
+        <div nz-row [nzGutter]="[24, 24]">
+          <div nz-col [nzXl]="12" [nzMd]="12">
+            <div class="app-card stat-card">
+              <div class="stat-card-header">
+                <div class="stat-icon icon-purple">
+                  <span nz-icon nzType="team"></span>
+                </div>
+                <div class="stat-info">
+                  <p class="stat-title">Total Customers</p>
+                  <h3 class="stat-value">1,02,890</h3>
+                </div>
+              </div>
+              <div class="stat-card-footer">
+                <a href="#"
+                  >View All <span nz-icon nzType="arrow-right"></span
+                ></a>
+                <span class="stat-change positive">+40%</span>
+                <span>this month</span>
+              </div>
+            </div>
+          </div>
+          <div nz-col [nzXl]="12" [nzMd]="12">
+            <div class="app-card stat-card">
+              <div class="stat-card-header">
+                <div class="stat-icon icon-blue">
+                  <span nz-icon nzType="dollar"></span>
+                </div>
+                <div class="stat-info">
+                  <p class="stat-title">Total Revenue</p>
+                  <h3 class="stat-value">$56,562</h3>
+                </div>
+              </div>
+              <div class="stat-card-footer">
+                <a href="#"
+                  >View All <span nz-icon nzType="arrow-right"></span
+                ></a>
+                <span class="stat-change positive">+25%</span>
+                <span>this month</span>
+              </div>
+            </div>
+          </div>
+          <div nz-col [nzXl]="12" [nzMd]="12">
+            <div class="app-card stat-card">
+              <div class="stat-card-header">
+                <div class="stat-icon icon-green">
+                  <span nz-icon nzType="rise"></span>
+                </div>
+                <div class="stat-info">
+                  <p class="stat-title">Conversion Ratio</p>
+                  <h3 class="stat-value">12.08%</h3>
+                </div>
+              </div>
+              <div class="stat-card-footer">
+                <a href="#"
+                  >View All <span nz-icon nzType="arrow-right"></span
+                ></a>
+                <span class="stat-change negative">-12%</span>
+                <span>this month</span>
+              </div>
+            </div>
+          </div>
+          <div nz-col [nzXl]="12" [nzMd]="12">
+            <div class="app-card stat-card">
+              <div class="stat-card-header">
+                <div class="stat-icon icon-orange">
+                  <span nz-icon nzType="shopping"></span>
+                </div>
+                <div class="stat-info">
+                  <p class="stat-title">Total Deals</p>
+                  <h3 class="stat-value">2,543</h3>
+                </div>
+              </div>
+              <div class="stat-card-footer">
+                <a href="#"
+                  >View All <span nz-icon nzType="arrow-right"></span
+                ></a>
+                <span class="stat-change positive">+19%</span>
+                <span>this month</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Revenue Analytics -->
+      <div nz-col [nzSpan]="24">
+        <div class="app-card chart-card">
+          <h3>Revenue Analytics</h3>
+          ...
+        </div>
+      </div>
+      <!-- Deals Statistics -->
+      <div nz-col [nzSpan]="24">
+        <div class="app-card deals-card">
+          <h3>Deals Statistics</h3>
+          <nz-table #dealsTable [nzData]="deals" [nzShowPagination]="false">
+            <thead>
+              <tr>
+                <th>Sales Rep</th>
+                <th>Deal Name</th>
+                <th>Amount</th>
+                <th>Stage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let deal of dealsTable.data">
+                <td>
+                  <div class="sales-rep">
+                    <nz-avatar
+                      [nzText]="getInitials(deal.salesRep)"
+                      [ngStyle]="{ 'background-color': deal.avatarColor }"
+                    ></nz-avatar>
+                    <span>{{ deal.salesRep }}</span>
+                  </div>
+                </td>
+                <td>{{ deal.dealName }}</td>
+                <td>{{ deal.amount | currency }}</td>
+                <td>
+                  <nz-tag [nzColor]="getStageColor(deal.stage)">{{
+                    deal.stage
+                  }}</nz-tag>
+                </td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Column -->
+  <div nz-col [nzXl]="8" [nzLg]="24">
+    <div nz-row [nzGutter]="[24, 24]">
+      <!-- Leads by Source -->
+      <div nz-col [nzSpan]="24">
+        <div class="app-card chart-card">
+          <h3>Leads By Source</h3>
+          ...
+        </div>
+      </div>
+      <!-- Deals Status -->
+      <div nz-col [nzSpan]="24">
+        <div class="app-card deals-status-card">
+          <h3>Deals Status</h3>
+          <ul class="deals-status-list">
+            <li *ngFor="let status of dealStatuses">
+              <div class="status-info">
+                <span>{{ status.name }}</span>
+                <span>{{ status.value }}</span>
+              </div>
+              <nz-progress
+                [nzPercent]="status.percent"
+                [nzShowInfo]="false"
+                [nzStrokeColor]="status.color"
+              ></nz-progress>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!-- Recent Activity -->
+      <div nz-col [nzSpan]="24">
+        <div class="app-card recent-activity-card">
+          <h3>Recent Activity</h3>
+          <ul class="activity-list">
+            <li *ngFor="let activity of recentActivities">
+              <div
+                class="activity-icon"
+                [ngStyle]="{ 'background-color': activity.iconBgColor }"
+              >
+                <span nz-icon [nzType]="activity.icon" nzTheme="outline"></span>
+              </div>
+              <div class="activity-details">
+                <p [innerHTML]="activity.text"></p>
+                <span>{{ activity.time }}</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+.main-layout {
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+}
+
+.app-layout {
+  background-color: #f3f3f9;
+  overflow-y: auto;
+  flex: 1;
+
+  /* Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: #bfbfbf transparent;
+
+  /* WebKit */
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: #bfbfbf;
+    border-radius: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+.app-content {
+  padding: 0;
+  margin: 0;
+}
+
+.inner-content {
+  padding: 24px;
+}

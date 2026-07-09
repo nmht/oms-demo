@@ -1,0 +1,394 @@
+<div class="app-card coupons-container">
+  <div class="coupons-header" style="margin-bottom: 24px">
+    <div>
+      <h2
+        style="
+          font-size: 24px;
+          font-weight: 700;
+          margin: 0 0 4px 0;
+          color: #1a1a1a;
+        "
+      >
+        Coupons Management
+      </h2>
+      <p style="color: #666; margin: 0">
+        Manage discount coupons and promotional codes
+      </p>
+    </div>
+    <button
+      nz-button
+      nzType="primary"
+      (click)="showModal()"
+      style="border-radius: 8px; font-weight: 500"
+    >
+      <span nz-icon nzType="plus"></span>
+      Add Coupon
+    </button>
+  </div>
+
+  <div
+    class="coupons-filters"
+    style="
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    "
+  >
+    <div class="filter-group" style="flex: 1; min-width: 200px">
+      <nz-input-group nzPrefixIcon="search">
+        <input
+          nz-input
+          placeholder="Search coupons..."
+          [(ngModel)]="searchValue"
+          (input)="search()"
+          style="border-radius: 8px"
+          aria-label="Search coupons by code or description"
+        />
+      </nz-input-group>
+    </div>
+    <div class="filter-group" style="min-width: 150px">
+      <nz-select
+        placeholder="Filter by status"
+        [(ngModel)]="selectedStatus"
+        (ngModelChange)="filterByStatus()"
+        style="width: 150px; border-radius: 8px"
+      >
+        <nz-option nzValue="" nzLabel="All Status"></nz-option>
+        <nz-option
+          *ngFor="let status of statusOptions"
+          [nzValue]="status.value"
+          [nzLabel]="status.label"
+        ></nz-option>
+      </nz-select>
+    </div>
+    <div class="filter-group" style="min-width: 180px">
+      <nz-select
+        placeholder="Filter by type"
+        [(ngModel)]="selectedDiscountType"
+        (ngModelChange)="filterByDiscountType()"
+        style="width: 180px; border-radius: 8px"
+      >
+        <nz-option nzValue="" nzLabel="All Types"></nz-option>
+        <nz-option
+          *ngFor="let type of discountTypes"
+          [nzValue]="type.value"
+          [nzLabel]="type.label"
+        ></nz-option>
+      </nz-select>
+    </div>
+    <button nz-button (click)="clearFilters()" style="border-radius: 8px">
+      <span nz-icon nzType="clear"></span>
+      Clear Filters
+    </button>
+    <app-refresh-button
+      [loading]="loading"
+      [label]="'Refresh'"
+      [tooltip]="'Reload coupons'"
+      (refresh)="loadCoupons()"
+    ></app-refresh-button>
+  </div>
+
+  <div class="coupons-table" role="region" aria-label="Coupons table">
+    <nz-table
+      #couponsTable
+      [nzData]="filteredCoupons"
+      [nzBordered]="false"
+      [nzLoading]="loading"
+      [nzShowSizeChanger]="true"
+      [nzPageSizeOptions]="[10, 20, 50, 100]"
+    >
+      <thead>
+        <tr>
+          <th nzWidth="60px">No.</th>
+          <th scope="col">Coupon Code</th>
+          <th scope="col">Discount</th>
+          <th scope="col">Min. Order</th>
+          <th scope="col">Usage</th>
+          <th scope="col">Expiration</th>
+          <th scope="col">Status</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let coupon of couponsTable.data; let i = index">
+          <td>{{ (couponsTable.nzPageIndex - 1) * couponsTable.nzPageSize + i + 1 }}</td>
+          <td>
+            <div class="coupon-info">
+              <div
+                class="coupon-code"
+                style="
+                  font-weight: 600;
+                  color: #1a1a1a;
+                  font-family: 'Courier New', monospace;
+                  font-size: 14px;
+                  margin-bottom: 4px;
+                "
+              >
+                {{ coupon.code }}
+              </div>
+              <div
+                class="coupon-description"
+                style="
+                  color: #666;
+                  font-size: 12px;
+                  line-height: 1.4;
+                  max-width: 200px;
+                  overflow: hidden;
+                  text-overflow: ellipsis;
+                  white-space: nowrap;
+                "
+              >
+                {{ coupon.description || "No description" }}
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="discount-info">
+              <div
+                class="discount-value"
+                style="font-weight: 500; color: #1a1a1a"
+              >
+                {{ getDiscountDisplay(coupon) }}
+              </div>
+              <div
+                class="discount-type"
+                style="color: #666; font-size: 12px; text-transform: capitalize"
+              >
+                {{ coupon.discountType.replace("_", " ") }}
+              </div>
+            </div>
+          </td>
+          <td>
+            <span style="color: #666">
+              {{
+                coupon.minimumOrderAmount
+                  ? "$" + coupon.minimumOrderAmount
+                  : "No minimum"
+              }}
+            </span>
+          </td>
+          <td>
+            <div class="usage-info" style="min-width: 120px">
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  margin-bottom: 4px;
+                "
+              >
+                <span style="font-size: 12px; color: #666">
+                  {{ coupon.timesUsed || 0
+                  }}{{
+                    coupon.usageLimit ? " / " + coupon.usageLimit : " used"
+                  }}
+                </span>
+              </div>
+              <nz-progress
+                *ngIf="coupon.usageLimit"
+                [nzPercent]="getUsagePercentage(coupon)"
+                [nzShowInfo]="false"
+                nzSize="small"
+                [nzStrokeColor]="
+                  getUsagePercentage(coupon) >= 90 ? '#ff4d4f' : '#1890ff'
+                "
+              ></nz-progress>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="coupon.expirationDate; else noExpiration">
+              <div
+                [style.color]="isExpired(coupon) ? '#ff4d4f' : '#666'"
+                style="font-size: 12px"
+              >
+                {{ coupon.expirationDate | date : "MMM dd, yyyy" }}
+              </div>
+              <div
+                *ngIf="isExpired(coupon)"
+                style="color: #ff4d4f; font-size: 11px; font-weight: 500"
+              >
+                Expired
+              </div>
+            </div>
+            <ng-template #noExpiration>
+              <span style="color: #666; font-size: 12px">No expiration</span>
+            </ng-template>
+          </td>
+          <td>
+            <nz-tag
+              [nzColor]="getStatusOption(coupon.status)?.color || 'default'"
+            >
+              {{ getStatusOption(coupon.status)?.label || coupon.status }}
+            </nz-tag>
+          </td>
+          <td>
+            <button
+              nz-button
+              nzType="link"
+              nzSize="small"
+              (click)="showModal(coupon)"
+              [attr.aria-label]="'Edit coupon ' + coupon.code"
+              title="Edit coupon"
+            >
+              <span nz-icon nzType="edit"></span>
+            </button>
+            <button
+              nz-button
+              nzType="link"
+              nzSize="small"
+              nzDanger
+              nz-popconfirm
+              [nzPopconfirmTitle]="
+                'Are you sure you want to delete this coupon?'
+              "
+              (nzOnConfirm)="deleteCoupon(coupon)"
+              [attr.aria-label]="'Delete coupon ' + coupon.code"
+              title="Delete coupon"
+            >
+              <span nz-icon nzType="delete"></span>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+</div>
+
+<!-- Add/Edit Coupon Modal -->
+<nz-modal
+  [(nzVisible)]="isModalVisible"
+  [nzTitle]="isEditMode ? 'Edit Coupon' : 'Add New Coupon'"
+  (nzOnCancel)="handleCancel()"
+  (nzOnOk)="handleOk()"
+  [nzOkText]="isEditMode ? 'Update' : 'Create'"
+  [nzCancelText]="'Cancel'"
+  [nzWidth]="600"
+>
+  <form nz-form [formGroup]="couponForm" *nzModalContent>
+    <nz-form-item>
+      <nz-form-label [nzSpan]="6" nzRequired>Coupon Code</nz-form-label>
+      <nz-form-control
+        [nzSpan]="18"
+        nzErrorTip="Please enter a valid coupon code (uppercase letters and numbers only)"
+      >
+        <input
+          nz-input
+          formControlName="code"
+          placeholder="e.g., SAVE20, WELCOME10"
+          style="border-radius: 8px; font-family: 'Courier New', monospace"
+          (input)="onCodeInput($event)"
+        />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="6">Description</nz-form-label>
+      <nz-form-control [nzSpan]="18">
+        <textarea
+          nz-input
+          formControlName="description"
+          placeholder="Brief description of the coupon"
+          rows="2"
+          style="border-radius: 8px"
+        ></textarea>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="6" nzRequired>Discount Type</nz-form-label>
+      <nz-form-control [nzSpan]="18">
+        <nz-select formControlName="discountType" style="border-radius: 8px">
+          <nz-option
+            *ngFor="let type of discountTypes"
+            [nzValue]="type.value"
+            [nzLabel]="type.label"
+          ></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item
+      *ngIf="couponForm.get('discountType')?.value !== 'free_shipping'"
+    >
+      <nz-form-label [nzSpan]="6" nzRequired>Discount Value</nz-form-label>
+      <nz-form-control
+        [nzSpan]="18"
+        [nzErrorTip]="
+          couponForm.get('discountType')?.value === 'percentage'
+            ? 'Please enter a percentage (0-100)'
+            : 'Please enter a valid amount'
+        "
+      >
+        <nz-input-number
+          formControlName="discountValue"
+          [nzMin]="0"
+          [nzMax]="
+            couponForm.get('discountType')?.value === 'percentage'
+              ? 100
+              : undefined
+          "
+          [nzStep]="
+            couponForm.get('discountType')?.value === 'percentage' ? 1 : 0.01
+          "
+          style="width: 100%; border-radius: 8px"
+          [nzFormatter]="
+            couponForm.get('discountType')?.value === 'percentage'
+              ? percentageFormatter
+              : dollarFormatter
+          "
+          [nzParser]="numberParser"
+        ></nz-input-number>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="6">Minimum Order</nz-form-label>
+      <nz-form-control [nzSpan]="18">
+        <nz-input-number
+          formControlName="minimumOrderAmount"
+          [nzMin]="0"
+          [nzStep]="0.01"
+          style="width: 100%; border-radius: 8px"
+          placeholder="0"
+          [nzFormatter]="dollarFormatter"
+          [nzParser]="numberParser"
+        ></nz-input-number>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="6">Expiration Date</nz-form-label>
+      <nz-form-control [nzSpan]="18">
+        <nz-date-picker
+          formControlName="expirationDate"
+          style="width: 100%; border-radius: 8px"
+          placeholder="Select expiration date"
+        ></nz-date-picker>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="6">Usage Limit</nz-form-label>
+      <nz-form-control [nzSpan]="18">
+        <nz-input-number
+          formControlName="usageLimit"
+          [nzMin]="1"
+          style="width: 100%; border-radius: 8px"
+          placeholder="Unlimited"
+        ></nz-input-number>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="6" nzRequired>Status</nz-form-label>
+      <nz-form-control [nzSpan]="18">
+        <nz-select formControlName="status" style="border-radius: 8px">
+          <nz-option nzValue="active" nzLabel="Active"></nz-option>
+          <nz-option nzValue="inactive" nzLabel="Inactive"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+</nz-modal>

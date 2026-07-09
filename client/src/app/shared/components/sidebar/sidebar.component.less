@@ -1,0 +1,163 @@
+.app-sidebar {
+  background: #111c43; // Dark blue background
+  box-shadow: none;
+
+  .app-sidebar-inside {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+
+  .sidebar-logo {
+    padding: 12px 24px;
+    a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .logo-img {
+      height: 48px;
+    }
+    h1 {
+      color: #fff;
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0;
+    }
+  }
+
+  .sidebar-menu {
+    flex-grow: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    // Hide scrollbar for WebKit browsers
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    // Hide scrollbar for Firefox
+    scrollbar-width: none;
+
+    // Hide scrollbar for IE/Edge
+    -ms-overflow-style: none;
+
+    .ant-menu {
+      background: transparent;
+      border: none;
+
+      .nav-section-title {
+        padding: 6px 16px;
+        margin: 16px 12px 8px 12px;
+        font-size: 10px;
+        font-weight: 700;
+        color: #a9b4d4;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        background-color: rgba(0, 0, 0, 0.15);
+        border-radius: 6px;
+        display: inline-block;
+      }
+
+      .ant-menu-submenu-title,
+      .ant-menu-item {
+        color: #a9b4d4;
+        margin: 4px 12px;
+        width: calc(100% - 24px);
+        border-radius: 8px;
+
+        .anticon {
+          color: #a9b4d4;
+        }
+
+        &:hover {
+          color: #fff;
+          .anticon {
+            color: #fff;
+          }
+        }
+      }
+
+      .ant-menu-item-selected {
+        background-color: transparent;
+        color: #fff;
+        font-weight: 600;
+        .anticon {
+          color: #fff;
+        }
+      }
+
+      .ant-menu-submenu-selected > .ant-menu-submenu-title {
+        color: #fff;
+      }
+
+      .ant-menu-sub {
+        background-color: transparent;
+      }
+    }
+  }
+}
+
+.sidebar-bottom {
+  padding: 20px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+  .user-profile {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 8px;
+    margin: -8px; // to make hover area bigger
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .user-details {
+      margin-left: 12px;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.4;
+
+      .user-email {
+        color: #fff;
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .user-role {
+        color: #a9b4d4;
+        font-size: 12px;
+      }
+    }
+  }
+}
+
+.user-flyout {
+  position: fixed;
+  left: 230px; /* align to sidebar width */
+  bottom: 24px;
+  z-index: 2000;
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  padding: 4px 0;
+  min-width: 220px;
+}
+
+:host ::ng-deep .user-dropdown-menu {
+  padding: 4px 0;
+  .ant-menu-item {
+    margin: 0 !important;
+    padding: 8px 16px !important;
+    width: 100% !important;
+    border-radius: 0 !important;
+    .anticon {
+      margin-right: 8px;
+    }
+  }
+}

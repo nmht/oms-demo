@@ -1,0 +1,14 @@
+<button
+  nz-button
+  [nzLoading]="loading"
+  [nzSize]="size"
+  nzType="default"
+  (click)="onClick()"
+  nz-tooltip
+  [nzTooltipTitle]="tooltip"
+  style="display:inline-flex; align-items:center; gap:6px; border-radius:8px;"
+>
+  <span nz-icon nzType="reload"></span>
+  <ng-container *ngIf="label">{{ label }}</ng-container>
+</button>
+

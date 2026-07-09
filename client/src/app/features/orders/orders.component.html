@@ -1,0 +1,212 @@
+<div class="app-card orders-container">
+  <div class="orders-header">
+    <div>
+      <h2>Orders Management</h2>
+      <p>Track and manage customer orders</p>
+    </div>
+    <button nz-button nzType="primary" (click)="showAddOrderModal()">
+      <span nz-icon nzType="plus"></span> Add Order
+    </button>
+  </div>
+
+  <div class="statistics-cards">
+    <div class="stat-card" *ngFor="let card of statCards" (click)="filterFromCard(card.filterType)">
+      <div class="stat-title">{{ card.label }}</div>
+      <div class="stat-content">
+        <div class="stat-value">{{ statistics[card.key].count }}</div>
+        <div class="stat-trend" [ngClass]="statistics[card.key].isIncrease ? 'trend-up' : 'trend-down'">
+          <span nz-icon [nzType]="statistics[card.key].isIncrease ? 'arrow-up' : 'arrow-down'"></span>
+          <span>{{ statistics[card.key].percentage }}%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="orders-filters">
+    <div class="filter-group search-group" style="flex: 1;">
+      <nz-input-group nzPrefixIcon="search">
+        <input nz-input placeholder="Search orders..." [(ngModel)]="searchValue" (ngModelChange)="onSearch($event)" />
+      </nz-input-group>
+    </div>
+    <div class="filter-group">
+      <nz-select placeholder="Filter by status" [(ngModel)]="selectedStatus" (ngModelChange)="applyFilters()">
+        <nz-option nzValue="" nzLabel="All Status"></nz-option>
+        <nz-option *ngFor="let status of statusOptions" [nzValue]="status.value" [nzLabel]="status.label"></nz-option>
+      </nz-select>
+    </div>
+    <div class="filter-group">
+      <nz-select placeholder="Payment status" [(ngModel)]="selectedPaymentStatus" (ngModelChange)="applyFilters()">
+        <nz-option nzValue="" nzLabel="All Payments"></nz-option>
+        <nz-option *ngFor="let status of paymentStatusOptions" [nzValue]="status.value"
+          [nzLabel]="status.label"></nz-option>
+      </nz-select>
+    </div>
+    <button nz-button (click)="clearFilters()">
+      <span nz-icon nzType="clear"></span>
+      Clear Filters
+    </button>
+    <app-refresh-button [loading]="loading" [label]="'Refresh'" [tooltip]="'Reload orders'"
+      (refresh)="loadOrders()"></app-refresh-button>
+  </div>
+
+  <div class="orders-table">
+    <nz-table #ordersTable [nzData]="filteredOrders" [nzBordered]="false" [nzLoading]="loading"
+      [nzFrontPagination]="false" [nzTotal]="total" [nzPageIndex]="pageIndex" [nzPageSize]="pageSize"
+      (nzPageIndexChange)="onPageIndexChange($event)" (nzPageSizeChange)="onPageSizeChange($event)"
+      [nzShowSizeChanger]="true" [nzPageSizeOptions]="[10, 20, 50, 100]">
+      <thead>
+        <tr>
+          <th nzWidth="60px">No.</th>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Items</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Payment</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of ordersTable.data; let i = index">
+          <td>{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+          <td>
+            <strong>{{ order.id }}</strong>
+          </td>
+          <td>
+            <div class="customer-info">
+              <div class="customer-name">{{ order.customerName }}</div>
+              <div class="customer-email">{{ order.customerEmail }}</div>
+            </div>
+          </td>
+          <td>
+            <div class="order-items">
+              <span class="item-count">{{ order.items.length }} item(s)</span>
+              <div class="item-preview">
+                <nz-avatar *ngFor="let item of order.items.slice(0, 3)" [nzSrc]="item.product_image" nzSize="small"
+                  style="margin-right: 4px;"></nz-avatar>
+                <span *ngIf="order.items.length > 3" class="more-items">+{{ order.items.length - 3 }}</span>
+              </div>
+            </div>
+          </td>
+          <td>
+            <strong>${{ order.totalAmount }}</strong>
+          </td>
+          <td>
+            <nz-select [ngModel]="order.status" (ngModelChange)="updateOrderStatus(order, $event)"
+              class="status-select">
+              <nz-option *ngFor="let status of statusOptions" [nzValue]="status.value"
+                [nzLabel]="status.label"></nz-option>
+            </nz-select>
+          </td>
+          <td>
+            <nz-select [ngModel]="order.paymentStatus" (ngModelChange)="updatePaymentStatus(order, $event)"
+              class="payment-select">
+              <nz-option *ngFor="let status of paymentStatusOptions" [nzValue]="status.value"
+                [nzLabel]="status.label"></nz-option>
+            </nz-select>
+          </td>
+          <td>{{ order.orderDate | date:'short' }}</td>
+          <td>
+            <button nz-button nzType="link" nzSize="small" (click)="showOrderDetails(order)">
+              <span nz-icon nzType="eye"></span>
+              View
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+</div>
+
+<!-- Order Details Modal -->
+<nz-modal [(nzVisible)]="isModalVisible" nzTitle="Order Details" (nzOnCancel)="isModalVisible = false" [nzFooter]="null"
+  [nzWidth]="800">
+  <div *nzModalContent>
+    <div *ngIf="selectedOrder">
+      <nz-descriptions nzTitle="Order Information" [nzColumn]="2" nzBordered>
+        <nz-descriptions-item nzTitle="Order ID">{{ selectedOrder.id }}</nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Order Date">{{ selectedOrder.orderDate | date:'full' }}</nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Status">
+          <nz-tag [nzColor]="getStatusColor(selectedOrder.status)">{{ selectedOrder.status }}</nz-tag>
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Payment Status">
+          <nz-tag [nzColor]="getPaymentStatusColor(selectedOrder.paymentStatus)">{{ selectedOrder.paymentStatus
+            }}</nz-tag>
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Total Amount" [nzSpan]="2">
+          <strong class="modal-total-amount">${{ selectedOrder.totalAmount }}</strong>
+        </nz-descriptions-item>
+      </nz-descriptions>
+
+      <nz-descriptions nzTitle="Customer Information" [nzColumn]="2" nzBordered class="info-section">
+        <nz-descriptions-item nzTitle="Name">{{ selectedOrder.customerName }}</nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Email">{{ selectedOrder.customerEmail }}</nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Phone">{{ selectedOrder.customerPhone }}</nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Shipping Address" [nzSpan]="2">{{ selectedOrder.shippingAddress
+          }}</nz-descriptions-item>
+      </nz-descriptions>
+
+      <div class="info-section">
+        <h3>Order Items</h3>
+        <nz-list [nzDataSource]="selectedOrder.items" [nzRenderItem]="item" [nzItemLayout]="'horizontal'">
+          <ng-template #item let-item>
+            <nz-list-item>
+              <nz-list-item-meta [nzAvatar]="itemAvatar" [nzTitle]="itemTitle" [nzDescription]="itemDescription">
+                <ng-template #itemAvatar>
+                  <nz-avatar [nzSrc]="item.product_image" nzSize="large"></nz-avatar>
+                </ng-template>
+                <ng-template #itemTitle>
+                  <strong>{{ item.product_name }}</strong>
+                </ng-template>
+                <ng-template #itemDescription>
+                  Quantity: {{ item.quantity }} | Price: ${{ item.price }}
+                </ng-template>
+              </nz-list-item-meta>
+              <div class="item-total">
+                <strong>${{ item.total }}</strong>
+              </div>
+            </nz-list-item>
+          </ng-template>
+        </nz-list>
+      </div>
+
+      <div *ngIf="selectedOrder.trackingNumber || selectedOrder.estimatedDelivery" class="info-section">
+        <nz-descriptions nzTitle="Shipping Information" [nzColumn]="2" nzBordered>
+          <nz-descriptions-item nzTitle="Tracking Number" *ngIf="selectedOrder.trackingNumber">
+            {{ selectedOrder.trackingNumber }}
+          </nz-descriptions-item>
+          <nz-descriptions-item nzTitle="Estimated Delivery" *ngIf="selectedOrder.estimatedDelivery">
+            {{ selectedOrder.estimatedDelivery | date:'full' }}
+          </nz-descriptions-item>
+        </nz-descriptions>
+      </div>
+    </div>
+  </div>
+</nz-modal>
+
+<nz-modal [(nzVisible)]="isAddOrderModalVisible" nzTitle="Add New Order" (nzOnCancel)="isAddOrderModalVisible = false"
+  (nzOnOk)="addOrder()" [nzOkLoading]="isAddingOrder" [nzFooter]="null" [nzWidth]="600">
+  <div *nzModalContent>
+    <form #addOrderForm="ngForm" (ngSubmit)="addOrder()">
+      <div class="form-item">
+        <label>Customer Name</label>
+        <input nz-input name="customerName" [(ngModel)]="newOrder.customerName" required />
+      </div>
+      <div class="form-item">
+        <label>Customer Email</label>
+        <input nz-input name="customerEmail" [(ngModel)]="newOrder.customerEmail" required />
+      </div>
+      <!-- Placeholder for items, status, etc. -->
+      <div class="form-item">
+        <label>Order Items</label>
+        <textarea nz-input name="items" [(ngModel)]="newOrder.itemsText" placeholder="Add items as JSON array"
+          rows="3"></textarea>
+      </div>
+      <div class="form-actions">
+        <button nz-button nzType="default" (click)="isAddOrderModalVisible = false" type="button">Cancel</button>
+        <button nz-button nzType="primary" [disabled]="isAddingOrder" type="submit">Add Order</button>
+      </div>
+    </form>
+  </div>
+</nz-modal>

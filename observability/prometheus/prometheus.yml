@@ -1,0 +1,133 @@
+global:
+    scrape_interval: 15s
+    evaluation_interval: 15s
+    external_labels:
+        cluster: "tegasus-microservices"
+        environment: "development"
+
+rule_files:
+    - "alerts.yml"
+
+alerting:
+    alertmanagers:
+        - static_configs:
+              - targets: []
+
+scrape_configs:
+    # Prometheus self-monitoring
+    - job_name: "prometheus"
+      static_configs:
+          - targets: ["localhost:9090"]
+
+    # API Gateway (nginx) metrics
+    - job_name: "api-gateway"
+      static_configs:
+          - targets: ["api-gateway:8080"]
+      metrics_path: "/metrics"
+      scrape_interval: 10s
+      scrape_timeout: 5s
+
+    # Service-Auth metrics
+    - job_name: "service-auth"
+      static_configs:
+          - targets: ["service-auth:3020"]
+      metrics_path: "/metrics"
+      scrape_interval: 10s
+      scrape_timeout: 5s
+
+    # Service-Store metrics
+    - job_name: "service-store"
+      static_configs:
+          - targets: ["service-store:3021"]
+      metrics_path: "/metrics"
+      scrape_interval: 10s
+      scrape_timeout: 5s
+
+    # Service-System metrics
+    - job_name: "service-system"
+      static_configs:
+          - targets: ["service-system:3030"]
+      metrics_path: "/metrics"
+      scrape_interval: 10s
+      scrape_timeout: 5s
+
+    # Service-Delivery metrics
+    - job_name: "service-delivery"
+      static_configs:
+          - targets: ["service-delivery:3022"]
+      metrics_path: "/metrics"
+      scrape_interval: 10s
+      scrape_timeout: 5s
+
+    # Service-Inventory metrics
+    - job_name: "service-inventory"
+      static_configs:
+          - targets: ["service-inventory:3023"]
+      metrics_path: "/metrics"
+      scrape_interval: 10s
+      scrape_timeout: 5s
+
+    # Service-Subscription metrics
+    - job_name: "service-subscription"
+      static_configs:
+          - targets: ["service-subscription:3024"]
+      metrics_path: "/metrics"
+      scrape_interval: 10s
+      scrape_timeout: 5s
+
+    # Health Check Endpoints
+    - job_name: "health-checks"
+      static_configs:
+          - targets:
+                - "api-gateway:8080"
+                - "service-auth:3020"
+                - "service-system:3030"
+                - "service-store:3021"
+                - "service-delivery:3022"
+                - "service-inventory:3023"
+                - "service-payment:3025"
+                - "service-lab:3026"
+                - "service-social:3027"
+                - "service-studio:3028"
+      metrics_path: "/health"
+      scrape_interval: 15s
+      scrape_timeout: 5s
+
+    # MongoDB Exporter metrics
+    - job_name: "mongodb-exporter"
+      static_configs:
+          - targets: ["mongodb-exporter:9216"]
+      scrape_interval: 30s
+
+    # Node Exporter for system metrics
+    - job_name: "node-exporter"
+      static_configs:
+          - targets: ["node-exporter:9100"]
+      scrape_interval: 15s
+
+    # Docker container metrics
+    - job_name: "cadvisor"
+      static_configs:
+          - targets: ["cadvisor:8080"]
+      scrape_interval: 15s
+
+    # Grafana metrics
+    - job_name: "grafana"
+      static_configs:
+          - targets: ["grafana:3000"]
+      metrics_path: "/metrics"
+      scrape_interval: 30s
+
+    # Loki metrics
+    - job_name: "loki"
+      static_configs:
+          - targets: ["loki:3100"]
+      metrics_path: "/metrics"
+      scrape_interval: 30s
+
+    # Tempo metrics
+    - job_name: "tempo"
+      static_configs:
+          - targets: ["tempo:3200"]
+      metrics_path: "/metrics"
+      scrape_interval: 30s

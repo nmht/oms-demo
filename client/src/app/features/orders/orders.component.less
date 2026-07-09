@@ -1,0 +1,265 @@
+.orders-container {
+  .orders-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0 0 4px 0;
+      color: #1a1a1a;
+    }
+
+    p {
+      color: #666;
+      margin: 0;
+    }
+
+    button {
+      border-radius: 8px;
+      font-weight: 500;
+    }
+  }
+
+  .statistics-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid #f0f0f0;
+      border-radius: 12px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        border-color: #1890ff;
+      }
+
+      .stat-title {
+        color: #666;
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 12px;
+      }
+
+      .stat-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+
+        .stat-value {
+          font-size: 28px;
+          font-weight: 700;
+          color: #1a1a1a;
+          line-height: 1;
+        }
+
+        .stat-trend {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          font-size: 13px;
+          font-weight: 600;
+          padding: 4px 8px;
+          border-radius: 4px;
+
+          &.trend-up {
+            color: #52c41a;
+            background: rgba(82, 196, 26, 0.1);
+          }
+
+          &.trend-down {
+            color: #ff4d4f;
+            background: rgba(255, 77, 79, 0.1);
+          }
+        }
+      }
+    }
+  }
+
+  .orders-filters {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    align-items: center;
+    flex-wrap: wrap;
+
+    .ant-select {
+      width: 150px;
+    }
+
+    button {
+      border-radius: 8px;
+    }
+  }
+
+  .orders-table {
+    .customer-info {
+      .customer-name {
+        font-weight: 500;
+        color: #1a1a1a;
+        margin-bottom: 2px;
+      }
+
+      .customer-email {
+        color: #666;
+        font-size: 12px;
+      }
+    }
+
+    .order-items {
+      .item-count {
+        display: block;
+        font-size: 12px;
+        color: #666;
+        margin-bottom: 4px;
+      }
+
+      .item-preview {
+        display: flex;
+        align-items: center;
+
+        .more-items {
+          font-size: 10px;
+          color: #999;
+          margin-left: 4px;
+        }
+      }
+    }
+
+    .ant-table-thead>tr>th {
+      background: #fafafa;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .ant-table-tbody>tr:hover>td {
+      background: #f5f5f5;
+    }
+
+    .status-select {
+      width: 120px;
+
+      .ant-select-selector {
+        border-radius: 8px !important;
+      }
+    }
+
+    .payment-select {
+      width: 100px;
+
+      .ant-select-selector {
+        border-radius: 8px !important;
+      }
+    }
+  }
+}
+
+// Modal styles
+.ant-modal-content {
+  .ant-descriptions {
+    .ant-descriptions-item-label {
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+
+    .ant-descriptions-item-content {
+      color: #666;
+    }
+  }
+
+  .modal-total-amount {
+    font-size: 18px;
+    color: #1890ff;
+  }
+
+  .info-section {
+    margin-top: 24px;
+  }
+
+  .form-item {
+    margin-bottom: 16px;
+  }
+
+  .form-actions {
+    text-align: right;
+
+    button+button {
+      margin-left: 8px;
+    }
+  }
+
+  .ant-list {
+    .ant-list-item {
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f0f0;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .ant-list-item-meta {
+        .ant-list-item-meta-title {
+          font-weight: 500;
+          color: #1a1a1a;
+          margin-bottom: 4px;
+        }
+
+        .ant-list-item-meta-description {
+          color: #666;
+          font-size: 12px;
+        }
+      }
+
+      .item-total {
+        font-size: 16px;
+        color: #1890ff;
+        font-weight: 600;
+      }
+    }
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 16px;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .orders-container {
+    .orders-filters {
+      flex-direction: column;
+      align-items: stretch;
+
+      .filter-group {
+        min-width: auto;
+      }
+    }
+
+    .orders-table {
+      .customer-info {
+        .customer-email {
+          display: none;
+        }
+      }
+
+      .order-items {
+        .item-preview {
+          display: none;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,247 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  .page-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #2c3645;
+    margin: 0;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+    color: #8c9097;
+    margin: 4px 0 0;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 12px;
+
+    .filter-btn {
+      background-color: #5856d6;
+      border-color: #5856d6;
+    }
+  }
+}
+
+.app-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  height: 100%;
+}
+
+.target-card {
+  background: linear-gradient(135deg, #6e62e0, #5856d6);
+  color: #fff;
+  position: relative;
+
+  h3 {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+
+  .progress-circle {
+    position: absolute;
+    right: 24px;
+    top: 24px;
+    .ant-progress-text {
+      color: #fff;
+      font-weight: 600;
+    }
+  }
+
+  a {
+    color: #fff;
+    font-weight: 500;
+    text-decoration: underline;
+  }
+}
+
+.stat-card {
+  padding: 20px;
+
+  .stat-card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #fff;
+
+    &.icon-purple {
+      background-color: #a055e8;
+    }
+    &.icon-blue {
+      background-color: #3b82f6;
+    }
+    &.icon-green {
+      background-color: #22c55e;
+    }
+    &.icon-orange {
+      background-color: #f97316;
+    }
+  }
+
+  .stat-info {
+    .stat-title {
+      font-size: 14px;
+      color: #8c9097;
+      margin: 0;
+    }
+    .stat-value {
+      font-size: 28px;
+      font-weight: 600;
+      color: #2c3645;
+      margin: 4px 0 0;
+    }
+  }
+
+  .stat-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #8c9097;
+
+    a {
+      color: #5856d6;
+      font-weight: 500;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    .stat-change {
+      font-weight: 600;
+      &.positive {
+        color: #22c55e;
+      }
+      &.negative {
+        color: #ef4444;
+      }
+    }
+  }
+}
+
+.deals-card {
+  h3 {
+    margin-bottom: 24px;
+    font-weight: 600;
+  }
+  .sales-rep {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+  }
+  .ant-table-thead > tr > th {
+    background: #f9fafb;
+    font-weight: 600;
+    color: #8c9097;
+  }
+  .ant-table-tbody > tr > td {
+    border-bottom: 1px solid #f1f1f1;
+  }
+  .ant-table-tbody > tr:last-child > td {
+    border-bottom: none;
+  }
+}
+
+.deals-status-card {
+  h3 {
+    margin-bottom: 24px;
+    font-weight: 600;
+  }
+  .deals-status-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    li {
+      margin-bottom: 20px;
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+    .status-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+      span:first-child {
+        color: #2c3645;
+        font-weight: 500;
+      }
+      span:last-child {
+        color: #8c9097;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+.recent-activity-card {
+  h3 {
+    margin-bottom: 24px;
+    font-weight: 600;
+  }
+  .activity-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+  .activity-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    color: #5856d6; // Default color, can be overridden
+  }
+  .activity-details {
+    p {
+      margin: 0;
+      font-size: 14px;
+      color: #2c3645;
+      b {
+        font-weight: 600;
+      }
+    }
+    span {
+      font-size: 12px;
+      color: #8c9097;
+    }
+  }
+}

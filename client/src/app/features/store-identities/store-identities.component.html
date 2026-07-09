@@ -1,0 +1,96 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>Store Identities</h1>
+    <button nz-button nzType="primary" (click)="save()">
+      <span nz-icon nzType="save"></span>
+      Save
+    </button>
+  </div>
+
+  <nz-card class="identity-card">
+    <form nz-form [formGroup]="form" nzLayout="vertical">
+      <div class="grid">
+        <div class="col">
+          <nz-form-item>
+            <nz-form-label>Store Name</nz-form-label>
+            <nz-form-control nzErrorTip="Please enter store name">
+              <input nz-input formControlName="name" placeholder="Store name" />
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-label>Slogan / Tagline</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="slogan" placeholder="Slogan" />
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-label>Logo URL</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="logoUrl" placeholder="https://..." />
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-label>Primary Color</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="primaryColor" placeholder="#1677ff" />
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-label>Contact Email</nz-form-label>
+            <nz-form-control nzErrorTip="Please enter a valid email">
+              <input nz-input formControlName="contactEmail" placeholder="contact@example.com" />
+            </nz-form-control>
+          </nz-form-item>
+        </div>
+
+        <div class="col">
+          <nz-form-item>
+            <nz-form-label>Twitter</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="twitter" placeholder="https://twitter.com/..." />
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-label>Facebook</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="facebook" placeholder="https://facebook.com/..." />
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item>
+            <nz-form-label>Instagram</nz-form-label>
+            <nz-form-control>
+              <input nz-input formControlName="instagram" placeholder="https://instagram.com/..." />
+            </nz-form-control>
+          </nz-form-item>
+
+          <div class="preview">
+            <div class="logo-preview" [style.borderColor]="form.value.primaryColor">
+              <img [src]="form.value.logoUrl" alt="logo" *ngIf="form.value.logoUrl; else logoText" />
+              <ng-template #logoText>
+                <div class="logo-text" [style.color]="form.value.primaryColor">{{ form.value.name?.charAt(0) }}</div>
+              </ng-template>
+            </div>
+            <div class="brand">
+              <div class="brand-name">{{ form.value.name }}</div>
+              <div class="brand-slogan">{{ form.value.slogan }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button nz-button nzType="primary" (click)="save()">
+          <span nz-icon nzType="save"></span>
+          Save Changes
+        </button>
+      </div>
+    </form>
+  </nz-card>
+</div>
+

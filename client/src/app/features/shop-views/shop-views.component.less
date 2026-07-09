@@ -1,0 +1,24 @@
+.page.shop-views-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.stat { display: flex; align-items: baseline; gap: 8px; }
+.stat .label { color: var(--text-gray, #999); font-size: 12px; }
+.stat .value { font-size: 20px; font-weight: 700; }
+
+.table-card { margin-top: 8px; }
+

@@ -1,0 +1,230 @@
+.login-page {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f7fa;
+}
+
+.left-panel {
+  flex: 1;
+  background-image: url("https://wallpapers.com/images/hd/supermarket-background-lxaorv2a688qywx7.jpg");
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  position: relative;
+  min-height: 100vh;
+}
+
+.right-panel {
+  width: 520px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 32px;
+  background: #ffffff;
+  box-shadow: none;
+}
+
+@media (max-width: 992px) {
+  .left-panel {
+    display: none;
+  }
+  .right-panel {
+    width: 100%;
+    min-height: 100vh;
+    box-shadow: none;
+    padding: 24px 16px;
+  }
+}
+
+.left-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(16, 44, 88, 0.7);
+  z-index: 1;
+}
+
+.login-card {
+  position: relative;
+  z-index: 2;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  padding: 48px;
+  width: 100%;
+  max-width: 400px;
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 32px;
+
+  .login-logo {
+    height: 96px;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: #666;
+    font-size: 16px;
+    margin: 0;
+  }
+}
+
+.login-form {
+  .ant-form-item {
+    margin-bottom: 24px;
+  }
+
+  .ant-form-item-label {
+    label {
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+  }
+
+  .ant-input-group {
+    .ant-input {
+      height: 48px;
+      border-radius: 8px;
+      border: 2px solid #e8e8e8;
+      transition: all 0.3s ease;
+
+      &:focus {
+        border-color: #1890ff;
+        box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+      }
+    }
+
+    .ant-input-prefix {
+      color: #999;
+      margin-right: 8px;
+    }
+  }
+
+  .ant-btn {
+    height: 48px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(24, 144, 255, 0.3);
+    }
+  }
+}
+
+.demo-login-section {
+  margin: 24px 0;
+
+  .demo-login-btn {
+    height: 48px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 16px;
+    border: 2px dashed #d9d9d9;
+    color: #666;
+    background: #fafafa;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: #40a9ff;
+      color: #40a9ff;
+      background: #f6ffed;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(64, 169, 255, 0.2);
+    }
+
+    &:focus {
+      border-color: #40a9ff;
+      color: #40a9ff;
+      background: #f6ffed;
+    }
+
+    .anticon {
+      margin-right: 8px;
+    }
+  }
+
+  .demo-info {
+    text-align: center;
+    margin: 12px 0 0 0;
+    color: #999;
+    font-size: 13px;
+
+    .anticon {
+      margin-right: 6px;
+      color: #1890ff;
+    }
+  }
+}
+
+/* Flatten the login card on desktop so it blends with the right panel */
+@media (min-width: 993px) {
+  .login-card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: none;
+    padding: 48px;
+    max-width: 400px;
+    width: 100%;
+  }
+}
+
+.ant-divider {
+  margin: 24px 0 !important;
+
+  .ant-divider-inner-text {
+    color: #999;
+    font-size: 12px;
+    font-weight: 500;
+    background: white;
+    padding: 0 16px;
+  }
+}
+
+/* On desktop, make the right panel blend with the background image */
+@media (min-width: 993px) {
+  .right-panel {
+    background: #ffffff;
+    box-shadow: none;
+  }
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #f0f0f0;
+
+  p {
+    color: #999;
+    font-size: 14px;
+    margin: 0;
+  }
+}

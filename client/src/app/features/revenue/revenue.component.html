@@ -1,0 +1,64 @@
+<div class="page revenue-page">
+  <header class="page-header">
+    <h2>Revenue</h2>
+    <div class="ranges">
+      <button (click)="range.set('daily')" [class.active]="range() === 'daily'">Daily</button>
+      <button (click)="range.set('weekly')" [class.active]="range() === 'weekly'">Weekly</button>
+      <button (click)="range.set('monthly')" [class.active]="range() === 'monthly'">Monthly</button>
+    </div>
+  </header>
+
+  <!-- KPIs -->
+  <section class="kpis">
+    <div class="kpi">
+      <div class="kpi-title">Total</div>
+      <div class="kpi-value">${{ total().toLocaleString() }}</div>
+      <div class="kpi-sub">Sum of selected period</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-title">Average</div>
+      <div class="kpi-value">${{ avg().toLocaleString() }}</div>
+      <div class="kpi-sub">Per {{ range() }}</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-title">Data points</div>
+      <div class="kpi-value">{{ data().length }}</div>
+      <div class="kpi-sub">labels</div>
+    </div>
+  </section>
+
+  <!-- Charts grid -->
+  <section class="charts">
+    <div class="card">
+      <div class="card-title">Revenue trend</div>
+      <svg [attr.viewBox]="'0 0 ' + width + ' ' + height" preserveAspectRatio="none">
+        <polyline fill="none" stroke="#1abc9c" stroke-width="2" [attr.points]="chartPoints()" />
+      </svg>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Revenue distribution</div>
+      <svg [attr.viewBox]="'0 0 ' + width + ' ' + height" preserveAspectRatio="none">
+        <ng-container *ngFor="let r of barRects()">
+          <rect [attr.x]="r.x" [attr.y]="r.y" [attr.width]="r.w" [attr.height]="r.h" rx="3" fill="#16a085" />
+        </ng-container>
+      </svg>
+    </div>
+
+    <div class="card table-card">
+      <div class="card-title">Table</div>
+      <table>
+        <thead>
+          <tr><th>Label</th><th>Revenue</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let d of data()">
+            <td>{{ d.label }}</td>
+            <td>${{ d.value.toLocaleString() }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+

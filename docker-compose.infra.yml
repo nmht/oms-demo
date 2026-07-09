@@ -1,0 +1,203 @@
+name: tegasus
+
+# Database template/pattern
+x-db-defaults: &db-defaults
+  restart: unless-stopped
+  networks:
+    - tegasus-network
+  logging:
+    driver: "json-file"
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+# MongoDB template/pattern
+x-mongodb-defaults: &mongodb-defaults
+  <<: *db-defaults
+  image: mongo:6.0-jammy
+  command:
+    [
+      "mongod",
+      "--bind_ip_all",
+      "--auth",
+      "--quiet",
+      "--setParameter",
+      "logComponentVerbosity={storage: {journal: 0}}",
+    ]
+
+services:
+  # ------------------ Databases ------------------
+  mongodb-auth:
+    container_name: mongodb-auth
+    <<: *mongodb-defaults
+    env_file:
+      - ./.env.common
+      - ./env/mongodb_auth/.env.${STAGE:-dev}
+    volumes:
+      - "mongodb_auth_data:/data/db"
+      - "./sample-data/mongo-auth-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro"
+      - "./sample-data/csv-auth:/docker-entrypoint-initdb.d/csv-auth:ro"
+  mongodb-system:
+    container_name: mongodb-system
+    <<: *mongodb-defaults
+    env_file:
+      - ./.env.common
+      - ./env/mongodb_system/.env.${STAGE:-dev}
+    volumes:
+      - "mongodb_system_data:/data/db"
+      - "./sample-data/mongo-system-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro"
+      - "./sample-data/csv-system:/docker-entrypoint-initdb.d/csv-system:ro"
+  mongodb-store:
+    container_name: mongodb-store
+    <<: *mongodb-defaults
+    env_file:
+      - ./.env.common
+      - ./env/mongodb_store/.env.${STAGE:-dev}
+    volumes:
+      - "mongodb_store_data:/data/db"
+      - "./sample-data/mongo-store-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro"
+      - "./sample-data/csv-store:/docker-entrypoint-initdb.d/csv-store:ro"
+  mongodb-booth:
+    container_name: mongodb-booth
+    <<: *mongodb-defaults
+    env_file:
+      - ./.env.common
+      - ./env/mongodb_booth/.env.${STAGE:-dev}
+    volumes:
+      - "mongodb_booth_data:/data/db"
+      - "./sample-data/mongo-booth-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro"
+      - "./sample-data/csv-booth:/docker-entrypoint-initdb.d/csv-booth:ro"
+  mongodb-social:
+    container_name: mongodb-social
+    <<: *mongodb-defaults
+    env_file:
+      - ./.env.common
+      - ./env/mongodb_social/.env.${STAGE:-dev}
+    volumes:
+      - "mongodb_social_data:/data/db"
+      - "./sample-data/mongo-social-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro"
+      - "./sample-data/csv-social:/docker-entrypoint-initdb.d/csv-social:ro"
+  mongodb-studio:
+    container_name: mongodb-studio
+    <<: *mongodb-defaults
+    env_file:
+      - ./.env.common
+      - ./env/mongodb_studio/.env.${STAGE:-dev}
+    volumes:
+      - "mongodb_studio_data:/data/db"
+      - "./sample-data/mongo-studio-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro"
+      - "./sample-data/csv-studio:/docker-entrypoint-initdb.d/csv-studio:ro"
+  mongodb-lab:
+    container_name: mongodb-lab
+    <<: *mongodb-defaults
+    env_file:
+      - ./.env.common
+      - ./env/mongodb_lab/.env.${STAGE:-dev}
+    volumes:
+      - "mongodb_lab_data:/data/db"
+      - "./sample-data/mongo-lab-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro"
+      - "./sample-data/csv-lab:/docker-entrypoint-initdb.d/csv-lab:ro"
+  mongodb-delivery:
+    container_name: mongodb-delivery
+    <<: *mongodb-defaults
+    env_file:
+      - ./.env.common
+      - ./env/mongodb_delivery/.env.${STAGE:-dev}
+    volumes: ["mongodb_delivery_data:/data/db"]
+  mongodb-inventory:
+    container_name: mongodb-inventory
+    <<: *mongodb-defaults
+    env_file:
+      - ./.env.common
+      - ./env/mongodb_inventory/.env.${STAGE:-dev}
+    volumes: ["mongodb_inventory_data:/data/db"]
+  postgres-payment:
+    container_name: postgres-payment
+    <<: *db-defaults
+    image: postgres:15-alpine
+    env_file:
+      - ./.env.common
+      - ./env/postgres_payment/.env.${STAGE:-dev}
+    volumes: ["postgres_payment_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  mongodb-media:
+    container_name: mongodb-media
+    <<: *mongodb-defaults
+    env_file:
+      - ./.env.common
+      - ./env/mongodb_media/.env.${STAGE:-dev}
+    volumes: ["mongodb_media_data:/data/db"]
+  minio:
+    container_name: minio
+    <<: *db-defaults
+    image: minio/minio:latest
+    env_file:
+      - ./.env.common
+      - ./env/minio/.env.${STAGE:-dev}
+    ports:
+      - "${MINIO_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - "minio_data:/data"
+    command: server /data --console-address ":9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+  rabbitmq:
+    container_name: rabbitmq
+    image: rabbitmq:3.11-management-alpine
+    ports:
+      - "${RABBITMQ_PORT:-5672}:5672"
+      - "${RABBITMQ_MANAGEMENT_PORT:-15672}:15672"
+    volumes:
+      - "rabbitmq_data:/var/lib/rabbitmq/"
+    networks:
+      - tegasus-network
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "check_running"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+  redis:
+    container_name: redis
+    <<: *db-defaults
+    image: redis:7-alpine
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - "redis_data:/data"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+# ------------------ Networks and Volumes ------------------
+networks:
+  tegasus-network:
+    driver: bridge
+
+volumes:
+  mongodb_auth_data: { driver: local }
+  mongodb_system_data: { driver: local }
+  mongodb_store_data: { driver: local }
+  mongodb_booth_data: { driver: local }
+  mongodb_social_data: { driver: local }
+  mongodb_studio_data: { driver: local }
+  mongodb_lab_data: { driver: local }
+  mongodb_delivery_data: { driver: local }
+  mongodb_inventory_data: { driver: local }
+  postgres_payment_data: { driver: local }
+  mongodb_media_data: { driver: local }
+  minio_data: { driver: local }
+  rabbitmq_data: { driver: local }
+  redis_data: { driver: local }

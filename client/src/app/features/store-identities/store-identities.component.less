@@ -1,0 +1,72 @@
+.page-wrap {
+  // padding is handled by .inner-content
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+  }
+}
+
+.identity-card {
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+
+    @media (min-width: 992px) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .preview {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    .logo-preview {
+      width: 160px;
+      height: 80px;
+      border: 2px dashed #d9d9d9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: #fafafa;
+
+      img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+      .logo-text {
+        font-size: 36px;
+        font-weight: 800;
+      }
+    }
+
+    .brand {
+      .brand-name {
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .brand-slogan {
+        color: #999;
+      }
+    }
+  }
+
+  .actions {
+    margin-top: 16px;
+    display: flex;
+    justify-content: flex-end;
+  }
+}

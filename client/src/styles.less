@@ -1,0 +1,124 @@
+/* You can add global styles to this file, and also import other style files */
+
+// Global font and base styles
+body {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  background: #f6f8fa;
+  color: #222;
+  margin: 0;
+}
+
+// Color palette variables
+:root {
+  --sidebar-bg: #16213e;
+  --sidebar-active: #1f2a48;
+  --sidebar-text: #fff;
+  --sidebar-muted: #a0aec0;
+  --card-bg: #fff;
+  --card-radius: 16px;
+  --card-shadow: 0 2px 12px rgba(22, 33, 62, 0.08);
+  --accent-blue: #4f8cff;
+  --accent-purple: #a084e8;
+  --accent-orange: #ffb26b;
+  --accent-green: #6bcf8e;
+  --accent-cyan: #6be0cf;
+  --border-radius: 16px;
+}
+
+// Sidebar styles
+.app-sidebar {
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  min-width: 260px;
+  max-width: 260px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  box-shadow: 2px 0 8px rgba(22, 33, 62, 0.04);
+}
+.app-sidebar .sidebar-user {
+  display: flex;
+  align-items: center;
+  padding: 32px 24px 16px 24px;
+  border-bottom: 1px solid #22305a;
+}
+.app-sidebar .sidebar-user-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  margin-right: 16px;
+  object-fit: cover;
+  border: 2px solid var(--accent-blue);
+}
+.app-sidebar .sidebar-user-info {
+  display: flex;
+  flex-direction: column;
+}
+.app-sidebar .sidebar-user-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.app-sidebar .sidebar-user-email {
+  font-size: 0.95rem;
+  color: var(--sidebar-muted);
+}
+.app-sidebar .sidebar-menu {
+  flex: 1;
+  padding: 6px 0 0 0;
+}
+.app-sidebar .sidebar-labels {
+  padding: 0 24px 16px 24px;
+}
+.app-sidebar .sidebar-bottom {
+  margin-top: auto;
+  padding: 16px 24px;
+  border-top: 1px solid #22305a;
+}
+
+// Card styles
+.app-card {
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: 24px;
+  // margin-bottom: 24px;
+  height: 100%;
+}
+
+// Stat card accent backgrounds
+.stat-card-blue {
+  background: #eaf3ff;
+}
+.stat-card-purple {
+  background: #f3eaff;
+}
+.stat-card-orange {
+  background: #fff4e6;
+}
+.stat-card-green {
+  background: #eafff3;
+}
+
+// Main content area
+.app-content {
+  padding: 24px;
+  background: #f6f8fa;
+  // min-height: 100vh;
+}
+
+// Utility classes
+.rounded {
+  border-radius: var(--border-radius);
+}
+.shadow {
+  box-shadow: var(--card-shadow);
+}
+
+// Global Ant Design overrides for consistent border-radius
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-select-selector {
+  border-radius: 8px !important;
+}
+

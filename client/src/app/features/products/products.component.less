@@ -1,0 +1,124 @@
+.products-container {
+  .products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  .products-filters {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .products-table {
+    .product-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .product-name {
+        font-weight: 500;
+        color: #1a1a1a;
+        margin-bottom: 4px;
+      }
+
+      .product-description {
+        color: #666;
+        font-size: 12px;
+        line-height: 1.4;
+        max-width: 200px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+
+    .low-stock {
+      color: #ff4d4f;
+      font-weight: 500;
+    }
+
+    .normal-stock {
+      color: #52c41a;
+      font-weight: 500;
+    }
+
+    .ant-table-thead > tr > th {
+      background: #fafafa;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .ant-table-tbody > tr:hover > td {
+      background: #f5f5f5;
+    }
+  }
+}
+
+// Modal styles
+.ant-modal-content {
+  .ant-form-item {
+    margin-bottom: 16px;
+  }
+
+  .ant-form-item-label {
+    label {
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+  }
+
+  .ant-input,
+  .ant-select-selector,
+  .ant-input-number {
+    border-radius: 6px;
+    border: 2px solid #e8e8e8;
+    transition: all 0.3s ease;
+
+    &:focus,
+    &:hover {
+      border-color: #1890ff;
+      box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+    }
+  }
+
+  textarea.ant-input {
+    resize: vertical;
+    min-height: 80px;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .products-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .products-filters {
+    flex-direction: column;
+    align-items: stretch;
+
+    .filter-group {
+      min-width: auto;
+    }
+  }
+
+  .products-table {
+    .product-info {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+
+      .product-description {
+        max-width: none;
+        white-space: normal;
+      }
+    }
+  }
+}

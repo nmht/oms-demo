@@ -1,0 +1,133 @@
+name: tegasus
+
+# Service template/pattern
+x-service-defaults: &service-defaults
+  restart: unless-stopped
+  networks:
+    - tegasus-network
+
+
+
+services:
+  # API Gateway
+  api-gateway:
+    container_name: api-gateway
+    <<: *service-defaults
+    build: ./api-gateway
+    env_file:
+      - ./.env.common
+      - ./api-gateway/.env.${STAGE:-dev}
+    ports:
+      - "${API_GATEWAY_PORT:-8080}:8080"
+  # ------------------ Application Services ------------------
+  service-auth:
+    container_name: service-auth
+    <<: *service-defaults
+    build: ./service-auth
+    env_file:
+      - ./.env.common
+      - ./service-auth/.env.${STAGE:-dev}
+    ports:
+      - "${AUTH_SERVICE_PORT:-3020}:3020"
+  service-system:
+    container_name: service-system
+    <<: *service-defaults
+    build: ./service-system
+    env_file:
+      - ./.env.common
+      - ./service-system/.env.${STAGE:-dev}
+  service-store:
+    container_name: service-store
+    <<: *service-defaults
+    build: ./service-store
+    env_file:
+      - ./.env.common
+      - ./service-store/.env.${STAGE:-dev}
+    # volumes: ["store_uploads:/app/uploads"]
+  service-booth:
+    container_name: service-booth
+    <<: *service-defaults
+    build: ./service-booth
+    env_file:
+      - ./.env.common
+      - ./service-booth/.env.${STAGE:-dev}
+    ports:
+      - "${BOOTH_SERVICE_PORT:-3040}:3040"
+  service-social:
+    container_name: service-social
+    <<: *service-defaults
+    build: ./service-social
+    env_file:
+      - ./.env.common
+      - ./service-social/.env.${STAGE:-dev}
+  service-studio:
+    container_name: service-studio
+    <<: *service-defaults
+    build: ./service-studio
+    env_file:
+      - ./.env.common
+      - ./service-studio/.env.${STAGE:-dev}
+  service-lab:
+    container_name: service-lab
+    <<: *service-defaults
+    build: ./service-lab
+    ports:
+      - "${LAB_SERVICE_PORT:-3026}:3026"
+    env_file:
+      - ./.env.common
+      - ./service-lab/.env.${STAGE:-dev}
+    volumes:
+      - reports_data:/app/reports
+      - backups_data:/app/backups
+  service-delivery:
+    container_name: service-delivery
+    <<: *service-defaults
+    build: ./service-delivery
+    env_file:
+      - ./.env.common
+      - ./service-delivery/.env.${STAGE:-dev}
+    volumes: ["delivery_logs:/app/logs"]
+  service-inventory:
+    container_name: service-inventory
+    <<: *service-defaults
+    build: ./service-inventory
+    env_file:
+      - ./.env.common
+      - ./service-inventory/.env.${STAGE:-dev}
+    volumes: ["inventory_logs:/app/logs"]
+  service-payment:
+    container_name: service-payment
+    <<: *service-defaults
+    build: ./service-payment
+    env_file:
+      - ./.env.common
+      - ./service-payment/.env.${STAGE:-dev}
+  service-media:
+    container_name: service-media
+    <<: *service-defaults
+    build: ./service-media
+    env_file:
+      - ./.env.common
+      - ./service-media/.env.${STAGE:-dev}
+    ports:
+      - "${MEDIA_SERVICE_PORT:-3060}:3060"
+  service-notification:
+    container_name: service-notification
+    <<: *service-defaults
+    build: ./service-notification
+    env_file:
+      - ./.env.common
+      - ./service-notification/.env.${STAGE:-dev}
+    ports:
+      - "${NOTIFICATION_SERVICE_PORT:-3050}:3050"
+# ------------------ Networks and Volumes ------------------
+networks:
+  tegasus-network:
+    driver: bridge
+
+volumes:
+  store_uploads: { driver: local }
+  delivery_logs: { driver: local }
+  inventory_logs: { driver: local }
+  reports_data: { driver: local }
+  backups_data: { driver: local }

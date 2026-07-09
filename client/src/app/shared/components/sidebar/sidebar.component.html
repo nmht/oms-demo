@@ -1,0 +1,127 @@
+<nz-sider class="app-sidebar" [nzWidth]="260">
+  <div class="app-sidebar-inside">
+    <div class="sidebar-logo">
+      <a href="/">
+        <!-- Assuming a new logo asset exists -->
+        <img src="/logobrand-dark.png" alt="Project Logo" class="logo-img" />
+      </a>
+    </div>
+
+    <app-store-switcher></app-store-switcher>
+
+    <div class="sidebar-menu">
+      <ul nz-menu nzTheme="dark" nzMode="inline">
+        <div class="nav-section-title">MAIN</div>
+        <li nz-menu-item [routerLink]="['/dashboard']" [nzMatchRouter]="true">
+          <span nz-icon nzType="dashboard"></span>
+          <span>Dashboard</span>
+        </li>
+        <li nz-menu-item [routerLink]="['/live-view']" [nzMatchRouter]="true">
+          <span nz-icon nzType="fund"></span>
+          <span>Live View</span>
+        </li>
+        <div class="nav-section-title">MANAGEMENT</div>
+        <li nz-menu-item [routerLink]="['/products']" [nzMatchRouter]="true">
+          <span nz-icon nzType="appstore"></span>
+          <span>Products</span>
+        </li>
+        <li nz-menu-item [routerLink]="['/orders']" [nzMatchRouter]="true">
+          <span nz-icon nzType="shopping"></span>
+          <span>Orders</span>
+        </li>
+        <li nz-menu-item [routerLink]="['/carts']" [nzMatchRouter]="true">
+          <span nz-icon nzType="shopping-cart"></span>
+          <span>Carts</span>
+        </li>
+        <li nz-menu-item [routerLink]="['/revenue']" [nzMatchRouter]="true">
+          <span nz-icon nzType="bar-chart"></span>
+          <span>Revenue</span>
+        </li>
+        <li nz-menu-item [routerLink]="['/coupons']" [nzMatchRouter]="true">
+          <span nz-icon nzType="dollar"></span>
+          <span>Coupons</span>
+        </li>
+        <li nz-menu-item [routerLink]="['/shops']" [nzMatchRouter]="true">
+          <span nz-icon nzType="shop"></span>
+          <span>Shops</span>
+        </li>
+        <div class="nav-section-title">STOREFRONT</div>
+        <li nz-menu-item [routerLink]="['/shop-views']" [nzMatchRouter]="true">
+          <span nz-icon nzType="appstore"></span>
+          <span>Shop Views</span>
+        </li>
+        <li nz-menu-item [routerLink]="['/blogs']" [nzMatchRouter]="true">
+          <span nz-icon nzType="file-text"></span>
+          <span>Blogs</span>
+        </li>
+        <li
+          nz-menu-item
+          [routerLink]="['/store-identities']"
+          [nzMatchRouter]="true"
+        >
+          <span nz-icon nzType="idcard"></span>
+          <span>Store Identities</span>
+        </li>
+        <div class="nav-section-title">ANALYTICS</div>
+        <li nz-menu-item [routerLink]="['/analytics']" [nzMatchRouter]="true">
+          <span nz-icon nzType="bar-chart"></span>
+          <span>Analytics</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-bottom" *ngIf="currentUser">
+      <div
+        class="user-profile"
+        (mouseenter)="onUserEnter()"
+        (mouseleave)="onUserLeave()"
+      >
+        <nz-avatar
+          nzSize="large"
+          [nzText]="currentUser.email[0].toUpperCase()"
+          [nzSrc]="currentUser.avatar"
+        ></nz-avatar>
+        <div class="user-details">
+          <span class="user-email">{{ formattedEmail }}</span>
+          <span class="user-role">{{ currentUser.role.name ?? "User" }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating user menu beside the sidebar -->
+    <div
+      class="user-flyout"
+      *ngIf="isUserMenuOpen"
+      (mouseenter)="onMenuEnter()"
+      (mouseleave)="onMenuLeave()"
+    >
+      <ul nz-menu nzInDropDown nzSelectable="false" class="user-dropdown-menu">
+        <li nz-menu-item (click)="navigate('/profile')">
+          <span nz-icon nzType="user"></span>
+          Profile
+        </li>
+        <li nz-menu-item (click)="navigate('/settings')">
+          <span nz-icon nzType="setting"></span>
+          Settings
+        </li>
+        <li nz-menu-item (click)="navigate('/notifications')">
+          <span nz-icon nzType="bell"></span>
+          Notifications
+        </li>
+        <li nz-menu-item (click)="navigate('/support-tickets')">
+          <span nz-icon nzType="message"></span>
+          Support Tickets
+        </li>
+        <li nz-menu-item (click)="navigate('/ask-ai')">
+          <span nz-icon nzType="question-circle"></span>
+          Ask AI
+        </li>
+        <li nz-menu-divider></li>
+        <li nz-menu-item (click)="logout()">
+          <span nz-icon nzType="logout"></span>
+          Logout
+        </li>
+      </ul>
+    </div>
+  </div>
+</nz-sider>

@@ -1,0 +1,120 @@
+<div class="app-card shops-container">
+
+  <!-- Page Header -->
+  <div class="shops-header">
+    <div class="header-info">
+      <h2 class="page-title">Shops</h2>
+      <p class="page-subtitle">
+        <ng-container *ngIf="currentStore; else noStoreSubtitle">
+          Shops linked to <strong>{{ currentStore.name }}</strong>
+          &mdash;
+          <nz-tag [nzColor]="'blue'">{{ shops.length }} shop{{ shops.length !== 1 ? 's' : '' }}</nz-tag>
+        </ng-container>
+        <ng-template #noStoreSubtitle>No active store selected</ng-template>
+      </p>
+    </div>
+  </div>
+
+  <!-- No Store Alert -->
+  <nz-alert
+    *ngIf="!currentStore && !loading"
+    nzType="warning"
+    nzMessage="No Active Store"
+    nzDescription="Please select a store from the store switcher in the sidebar to view its shops."
+    nzShowIcon
+    style="margin-bottom: 24px"
+  ></nz-alert>
+
+  <!-- Filters Row -->
+  <div class="shops-filters" *ngIf="currentStore">
+    <div class="filter-group search-group">
+      <nz-input-group nzPrefixIcon="search" [nzSuffix]="clearTpl">
+        <input
+          nz-input
+          placeholder="Search by name, code or platform…"
+          [(ngModel)]="searchValue"
+          (input)="search()"
+          id="shops-search-input"
+        />
+      </nz-input-group>
+      <ng-template #clearTpl>
+        <span
+          nz-icon
+          nzType="close-circle"
+          *ngIf="searchValue"
+          (click)="clearSearch()"
+          style="cursor:pointer; color:#bbb"
+          nz-tooltip
+          nzTooltipTitle="Clear search"
+        ></span>
+      </ng-template>
+    </div>
+
+    <app-refresh-button
+      [loading]="loading"
+      [label]="'Refresh'"
+      [tooltip]="'Reload shops for this store'"
+      (refresh)="loadShops()"
+    ></app-refresh-button>
+  </div>
+
+  <!-- Table -->
+  <div class="shops-table" *ngIf="currentStore">
+    <nz-table
+      #shopsTable
+      [nzData]="filteredShops"
+      [nzBordered]="false"
+      [nzFrontPagination]="true"
+      [nzPageIndex]="pageIndex"
+      [nzPageSize]="pageSize"
+      (nzPageIndexChange)="onPageIndexChange($event)"
+      (nzPageSizeChange)="onPageSizeChange($event)"
+      [nzShowSizeChanger]="true"
+      [nzPageSizeOptions]="[10, 20, 50]"
+      [nzLoading]="loading"
+      [nzNoResult]="emptyTpl"
+    >
+      <thead>
+        <tr>
+          <th nzWidth="60px">No.</th>
+          <th>Shop Name</th>
+          <th>Code</th>
+          <th>Platform</th>
+          <th nzWidth="100px">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let shop of shopsTable.data; let i = index" class="shop-row">
+          <td class="row-index">{{ (pageIndex - 1) * pageSize + i + 1 }}</td>
+          <td>
+            <div class="shop-name-cell">
+              <span class="shop-avatar" [attr.data-letter]="shop.name.charAt(0).toUpperCase()">
+                {{ shop.name.charAt(0).toUpperCase() }}
+              </span>
+              <span class="shop-name">{{ shop.name }}</span>
+            </div>
+          </td>
+          <td>
+            <code class="shop-code">{{ shop.code }}</code>
+          </td>
+          <td>
+            <span class="platform-name" [title]="shop.platform_id">
+              {{ getPlatformName(shop.platform_id) }}
+            </span>
+          </td>
+          <td>
+            <nz-tag nzColor="green">Active</nz-tag>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+
+    <ng-template #emptyTpl>
+      <nz-empty
+        [nzNotFoundContent]="searchValue ? 'No shops match your search' : 'No shops found for this store'"
+        style="padding: 48px 0"
+      ></nz-empty>
+    </ng-template>
+  </div>
+
+</div>

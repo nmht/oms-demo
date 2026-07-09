@@ -1,0 +1,226 @@
+<div class="app-card cart-container">
+  <div class="cart-header" style="margin-bottom: 24px;">
+    <div>
+      <h2 style="font-size: 24px; font-weight: 700; margin: 0 0 4px 0; color: #1a1a1a;">Carts Management</h2>
+      <p style="color: #666; margin: 0;">Monitor customer shopping carts and conversion rates</p>
+    </div>
+  </div>
+
+  <!-- Cart Analytics -->
+  <div class="cart-analytics" style="display: flex; gap: 24px; margin-bottom: 32px; flex-wrap: wrap;">
+    <div class="analytics-card app-card" style="flex:1; min-width:180px; display:flex; align-items:center; gap:16px;">
+      <div class="analytics-icon active" style="font-size:32px; color:var(--accent-blue);"><span nz-icon nzType="shopping-cart" nzTheme="fill"></span></div>
+      <div class="analytics-content">
+        <div class="analytics-number" style="font-size: 22px; font-weight: 700;">{{ getActiveCarts().length }}</div>
+        <div class="analytics-label" style="color: #888; font-size: 14px;">Active Carts</div>
+      </div>
+    </div>
+    <div class="analytics-card app-card" style="flex:1; min-width:180px; display:flex; align-items:center; gap:16px;">
+      <div class="analytics-icon abandoned" style="font-size:32px; color:var(--accent-orange);"><span nz-icon nzType="stop" nzTheme="fill"></span></div>
+      <div class="analytics-content">
+        <div class="analytics-number" style="font-size: 22px; font-weight: 700;">{{ getAbandonedCarts().length }}</div>
+        <div class="analytics-label" style="color: #888; font-size: 14px;">Abandoned Carts</div>
+      </div>
+    </div>
+    <div class="analytics-card app-card" style="flex:1; min-width:180px; display:flex; align-items:center; gap:16px;">
+      <div class="analytics-icon converted" style="font-size:32px; color:var(--accent-green);"><span nz-icon nzType="check-circle" nzTheme="fill"></span></div>
+      <div class="analytics-content">
+        <div class="analytics-number" style="font-size: 22px; font-weight: 700;">{{ getConvertedCarts().length }}</div>
+        <div class="analytics-label" style="color: #888; font-size: 14px;">Converted Carts</div>
+      </div>
+    </div>
+    <div class="analytics-card app-card" style="flex:1; min-width:180px; display:flex; align-items:center; gap:16px;">
+      <div class="analytics-icon revenue" style="font-size:32px; color:var(--accent-purple);"><span nz-icon nzType="dollar" nzTheme="fill"></span></div>
+      <div class="analytics-content">
+        <div class="analytics-number" style="font-size: 22px; font-weight: 700;">${{ getTotalRevenue() }}</div>
+        <div class="analytics-label" style="color: #888; font-size: 14px;">Total Revenue</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cart-filters" style="display: flex; gap: 16px; margin-bottom: 24px; align-items: center; flex-wrap: wrap;">
+    <div class="filter-group" style="flex: 1; min-width: 200px;">
+      <nz-input-group nzPrefixIcon="search">
+        <input 
+          nz-input 
+          placeholder="Search carts..." 
+          [(ngModel)]="searchValue"
+          (input)="search()"
+          style="border-radius: 8px;"
+        />
+      </nz-input-group>
+    </div>
+    <div class="filter-group" style="min-width: 150px;">
+      <nz-select 
+        placeholder="Filter by status" 
+        [(ngModel)]="selectedStatus"
+        (ngModelChange)="filterByStatus()"
+        style="width: 150px; border-radius: 8px;"
+      >
+        <nz-option nzValue="" nzLabel="All Status"></nz-option>
+        <nz-option *ngFor="let status of statusOptions" [nzValue]="status.value" [nzLabel]="status.label"></nz-option>
+      </nz-select>
+    </div>
+    <button nz-button (click)="clearFilters()" style="border-radius: 8px;">
+      <span nz-icon nzType="clear"></span>
+      Clear Filters
+    </button>
+    <app-refresh-button
+      [loading]="loading"
+      [label]="'Refresh'"
+      [tooltip]="'Reload carts'"
+      (refresh)="loadCarts()"
+    ></app-refresh-button>
+  </div>
+
+  <div class="cart-table">
+    <nz-table 
+      #cartTable 
+      [nzData]="filteredCarts" 
+      [nzBordered]="false"
+      [nzLoading]="loading"
+      [nzShowSizeChanger]="true"
+      [nzPageSizeOptions]="[10, 20, 50, 100]"
+    >
+      <thead>
+        <tr>
+          <th nzWidth="60px">No.</th>
+          <th>Cart ID</th>
+          <th>Customer</th>
+          <th>Items</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Last Updated</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let cart of cartTable.data; let i = index">
+          <td>{{ (cartTable.nzPageIndex - 1) * cartTable.nzPageSize + i + 1 }}</td>
+          <td>
+            <strong>{{ cart.id }}</strong>
+          </td>
+          <td>
+            <div class="customer-info">
+              <div class="customer-name">{{ cart.customerName }}</div>
+              <div class="customer-email">{{ cart.customerEmail }}</div>
+            </div>
+          </td>
+          <td>
+            <div class="cart-items">
+              <span class="item-count">{{ cart.itemCount }} item(s)</span>
+              <div class="item-preview">
+                <nz-avatar 
+                  *ngFor="let item of cart.items.slice(0, 3)" 
+                  [nzSrc]="item.productImage" 
+                  nzSize="small"
+                  style="margin-right: 4px;"
+                ></nz-avatar>
+                <span *ngIf="cart.items.length > 3" class="more-items">+{{ cart.items.length - 3 }}</span>
+              </div>
+            </div>
+          </td>
+          <td>
+            <strong>${{ cart.totalAmount }}</strong>
+          </td>
+          <td>
+            <nz-select 
+              [ngModel]="cart.status" 
+              (ngModelChange)="updateCartStatus(cart, $event)"
+              style="width: 120px; border-radius: 8px;"
+            >
+              <nz-option *ngFor="let status of statusOptions" [nzValue]="status.value" [nzLabel]="status.label"></nz-option>
+            </nz-select>
+          </td>
+          <td>{{ cart.lastUpdated | date:'short' }}</td>
+          <td>
+            <button nz-button nzType="link" nzSize="small" (click)="showCartDetails(cart)">
+              <span nz-icon nzType="eye"></span>
+              View
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+</div>
+
+<!-- Cart Details Modal -->
+<nz-modal
+  [(nzVisible)]="isModalVisible"
+  nzTitle="Cart Details"
+  (nzOnCancel)="isModalVisible = false"
+  [nzFooter]="null"
+  [nzWidth]="800"
+>
+  <div *nzModalContent>
+    <div *ngIf="selectedCart">
+      <nz-descriptions nzTitle="Cart Information" [nzColumn]="2" nzBordered>
+        <nz-descriptions-item nzTitle="Cart ID">{{ selectedCart.id }}</nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Customer ID">{{ selectedCart.customerId }}</nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Status">
+          <nz-tag [nzColor]="getStatusColor(selectedCart.status)">{{ selectedCart.status }}</nz-tag>
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Last Updated">{{ selectedCart.lastUpdated | date:'full' }}</nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Total Amount" [nzSpan]="2">
+          <strong style="font-size: 18px; color: #1890ff;">${{ selectedCart.totalAmount }}</strong>
+        </nz-descriptions-item>
+      </nz-descriptions>
+
+      <nz-descriptions nzTitle="Customer Information" [nzColumn]="2" nzBordered style="margin-top: 24px;">
+        <nz-descriptions-item nzTitle="Name">{{ selectedCart.customerName }}</nz-descriptions-item>
+        <nz-descriptions-item nzTitle="Email">{{ selectedCart.customerEmail }}</nz-descriptions-item>
+      </nz-descriptions>
+
+      <div style="margin-top: 24px;">
+        <h3>Cart Items</h3>
+        <nz-list
+          [nzDataSource]="selectedCart.items"
+          [nzRenderItem]="item"
+          [nzItemLayout]="'horizontal'"
+        >
+          <ng-template #item let-item>
+            <nz-list-item>
+              <nz-list-item-meta
+                [nzAvatar]="itemAvatar"
+                [nzTitle]="itemTitle"
+                [nzDescription]="itemDescription"
+              >
+                <ng-template #itemAvatar>
+                  <nz-avatar [nzSrc]="item.productImage" nzSize="large"></nz-avatar>
+                </ng-template>
+                <ng-template #itemTitle>
+                  <strong>{{ item.productName }}</strong>
+                </ng-template>
+                <ng-template #itemDescription>
+                  Price: ${{ item.price }}
+                </ng-template>
+              </nz-list-item-meta>
+              <div class="item-controls">
+                <nz-input-number 
+                  [ngModel]="item.quantity" 
+                  (ngModelChange)="updateItemQuantity(selectedCart, item, $event)"
+                  [nzMin]="0"
+                  [nzMax]="99"
+                  style="width: 80px; margin-right: 8px;"
+                ></nz-input-number>
+                <nz-popconfirm
+                  nzTitle="Remove this item from cart?"
+                  (nzOnConfirm)="removeItemFromCart(selectedCart, item)"
+                >
+                  <button nz-button nzType="link" nzSize="small" nzDanger>
+                    <span nz-icon nzType="delete"></span>
+                  </button>
+                </nz-popconfirm>
+              </div>
+              <div class="item-total">
+                <strong>${{ item.total }}</strong>
+              </div>
+            </nz-list-item>
+          </ng-template>
+        </nz-list>
+      </div>
+    </div>
+  </div>
+</nz-modal>
+

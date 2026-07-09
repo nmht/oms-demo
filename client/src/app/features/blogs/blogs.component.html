@@ -1,0 +1,122 @@
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>Blogs</h1>
+    <button nz-button nzType="primary" (click)="openCreate()">
+      <span nz-icon nzType="plus"></span>
+      New Blog
+    </button>
+  </div>
+
+  <div class="cards">
+    <div nz-row [nzGutter]="16">
+      <div
+        nz-col
+        [nzXs]="24"
+        [nzSm]="12"
+        [nzMd]="8"
+        [nzLg]="8"
+        [nzXl]="6"
+        *ngFor="let b of pagedBlogs"
+      >
+        <nz-card [nzTitle]="b.title" [nzExtra]="b.author" class="blog-card">
+          <div class="meta">
+            <nz-tag
+              [nzColor]="b.status === 'Published' ? 'green' : 'default'"
+              >{{ b.status }}</nz-tag
+            >
+            <span class="date" *ngIf="b.publishedAt">{{ b.publishedAt }}</span>
+          </div>
+          <div class="actions">
+            <button nz-button nzType="default" (click)="openEdit(b)">
+              <span nz-icon nzType="edit"></span>
+              Edit
+            </button>
+            <button
+              nz-button
+              nzType="text"
+              nz-popconfirm
+              nzPopconfirmTitle="Delete this blog?"
+              (nzOnConfirm)="delete(b.id)"
+            >
+              <span nz-icon nzType="delete"></span>
+              Delete
+            </button>
+          </div>
+        </nz-card>
+      </div>
+    </div>
+  </div>
+
+  <div class="pager">
+    <nz-pagination
+      [nzTotal]="blogs.length"
+      [(nzPageIndex)]="pageIndex"
+      [(nzPageSize)]="pageSize"
+      [nzShowQuickJumper]="false"
+      [nzPageSizeOptions]="[6, 12, 18]"
+      nzShowSizeChanger
+    ></nz-pagination>
+  </div>
+
+  <nz-modal
+    [nzVisible]="isModalOpen"
+    (nzVisibleChange)="isModalOpen = $event"
+    [nzTitle]="isEditing ? 'Edit Blog' : 'New Blog'"
+    (nzOnCancel)="isModalOpen = false"
+    (nzOnOk)="save()"
+  >
+    <form nz-form [formGroup]="form" class="blog-form">
+      <nz-form-item>
+        <nz-form-label [nzSpan]="6" nzRequired>Title</nz-form-label>
+        <nz-form-control
+          [nzSpan]="18"
+          nzErrorTip="Please enter a title (min 3 characters)"
+        >
+          <input nz-input formControlName="title" placeholder="Blog title" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="6" nzRequired>Author</nz-form-label>
+        <nz-form-control [nzSpan]="18" nzErrorTip="Author is required">
+          <input nz-input formControlName="author" placeholder="Author" />
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="6" nzRequired>Status</nz-form-label>
+        <nz-form-control [nzSpan]="18">
+          <label nz-radio>
+            <input
+              type="radio"
+              nz-radio
+              formControlName="status"
+              [value]="'Draft'"
+            />
+            Draft
+          </label>
+          <label nz-radio style="margin-left: 12px">
+            <input
+              type="radio"
+              nz-radio
+              formControlName="status"
+              [value]="'Published'"
+            />
+            Published
+          </label>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item>
+        <nz-form-label [nzSpan]="6">Published At</nz-form-label>
+        <nz-form-control [nzSpan]="18">
+          <input
+            nz-input
+            formControlName="publishedAt"
+            placeholder="YYYY-MM-DD HH:mm"
+          />
+        </nz-form-control>
+      </nz-form-item>
+    </form>
+  </nz-modal>
+</div>

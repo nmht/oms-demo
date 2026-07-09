@@ -1,0 +1,108 @@
+<ng-container *ngIf="currentStore; else noStore">
+  <div class="current-store-display" (click)="openStoreSwitcher()">
+    <div class="store-info">
+      <nz-avatar [nzSrc]="currentStore.logo" [nzSize]="40" class="store-avatar">
+        {{ currentStore.name.charAt(0) }}
+      </nz-avatar>
+      <div class="store-details">
+        <div class="store-name">{{ currentStore.name }}</div>
+      </div>
+    </div>
+    <div class="switch-indicator">
+      <span nz-icon nzType="swap" nzTheme="outline"></span>
+    </div>
+  </div>
+</ng-container>
+
+<ng-template #noStore>
+  <div class="current-store-display no-store">
+    <div class="store-info">
+      <div class="store-details">
+        <div class="store-name">No store assigned yet</div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<!-- Store Switcher Drawer -->
+<nz-drawer
+  [nzVisible]="isDrawerVisible"
+  nzPlacement="left"
+  nzTitle="Switch Store"
+  [nzWidth]="400"
+  (nzOnClose)="closeStoreSwitcher()"
+  nzClosable="true"
+>
+  <ng-container *nzDrawerContent>
+    <div class="store-switcher-content">
+      <div class="stores-header">
+        <h3>Your Stores</h3>
+        <p>Select a store to manage</p>
+      </div>
+
+      <cdk-virtual-scroll-viewport
+        (scrolledIndexChange)="onScroll()"
+        itemSize="100"
+        class="stores-list-viewport"
+      >
+        <div
+          *cdkVirtualFor="let store of paginatedStores"
+          class="store-item"
+          [class.active]="isCurrentStore(store)"
+        >
+          <div class="store-item-content" (click)="selectStore(store)">
+            <nz-avatar [nzSrc]="store.logo" [nzSize]="48" class="store-avatar">
+              {{ store.name.charAt(0) }}
+            </nz-avatar>
+            <div class="store-info">
+              <div class="store-header">
+                <h4 class="store-name">{{ store.name }}</h4>
+                <nz-tag
+                  *ngIf="store.status"
+                  [nzColor]="getStoreStatusColor(store.status)"
+                  class="status-tag"
+                >
+                  {{ getStoreStatusText(store.status) }}
+                </nz-tag>
+              </div>
+              <div class="store-tags" *ngIf="store.tags">
+                <nz-tag *ngFor="let tag of getStoreTags(store.tags)">{{
+                  tag
+                }}</nz-tag>
+              </div>
+            </div>
+          </div>
+          <div class="store-actions">
+            <span
+              *ngIf="isCurrentStore(store)"
+              nz-icon
+              nzType="check-circle"
+              nzTheme="fill"
+              class="current-indicator"
+            ></span>
+            <span
+              *ngIf="!isCurrentStore(store)"
+              nz-icon
+              nzType="star"
+              [nzTheme]="store.is_preferred ? 'fill' : 'outline'"
+              class="favorite-star"
+              (click)="toggleFavorite(store)"
+            ></span>
+          </div>
+        </div>
+        <div *ngIf="loadingStores" class="loading-spinner">
+          <nz-spin nzSimple></nz-spin>
+        </div>
+      </cdk-virtual-scroll-viewport>
+
+      <nz-divider></nz-divider>
+
+      <div class="switcher-footer">
+        <p class="footer-text">
+          <span nz-icon nzType="info-circle" nzTheme="outline"></span>
+          Showing {{ paginatedStores.length }} of {{ totalStores }} stores
+        </p>
+      </div>
+    </div>
+  </ng-container>
+</nz-drawer>

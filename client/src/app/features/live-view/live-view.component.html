@@ -1,0 +1,121 @@
+<div class="page-container">
+  <h1 class="page-header">Live Store View</h1>
+
+  <!-- Live Stats Cards -->
+  <div nz-row [nzGutter]="[16, 16]">
+    <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="6">
+      <nz-card class="stat-card">
+        <nz-statistic
+          [nzValue]="(todaySessions | number) ?? 0"
+          [nzTitle]="'Today\'s Sessions'"
+          [nzPrefix]="sessionsPrefix"
+        ></nz-statistic>
+        <ng-template #sessionsPrefix
+          ><span nz-icon nzType="usergroup-add"></span
+        ></ng-template>
+      </nz-card>
+    </div>
+    <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="6">
+      <nz-card class="stat-card">
+        <nz-statistic
+          [nzValue]="(todayOrders | number) ?? 0"
+          [nzTitle]="'Today\'s Orders'"
+          [nzPrefix]="ordersPrefix"
+        ></nz-statistic>
+        <ng-template #ordersPrefix
+          ><span nz-icon nzType="shopping-cart"></span
+        ></ng-template>
+      </nz-card>
+    </div>
+    <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="6">
+      <nz-card class="stat-card">
+        <nz-statistic
+          [nzValue]="(todayRevenue | number : '1.2-2') ?? '0.00'"
+          [nzTitle]="'Today\'s Revenue'"
+          [nzPrefix]="revenuePrefix"
+        ></nz-statistic>
+        <ng-template #revenuePrefix
+          ><span nz-icon nzType="dollar"></span
+        ></ng-template>
+      </nz-card>
+    </div>
+    <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="6">
+      <nz-card class="stat-card">
+        <nz-statistic
+          [nzValue]="(aov | number : '1.2-2') ?? '0.00'"
+          [nzTitle]="'Average Order Value'"
+          [nzPrefix]="aovPrefix"
+        ></nz-statistic>
+        <ng-template #aovPrefix
+          ><span nz-icon nzType="calculator"></span
+        ></ng-template>
+      </nz-card>
+    </div>
+  </div>
+
+  <!-- Conversion Funnel & Recent Activity -->
+  <div nz-row [nzGutter]="[16, 16]" style="margin-top: 16px">
+    <div nz-col [nzXs]="24" [nzMd]="16">
+      <nz-card nzTitle="Today's Conversion Funnel">
+        <div class="funnel-container">
+          <div class="funnel-step">
+            <nz-progress
+              [nzPercent]="100"
+              nzType="circle"
+              [nzWidth]="120"
+              [nzFormat]="formatFunnel(funnelStats.addedToCart)"
+            ></nz-progress>
+            <div class="funnel-label">Added to Cart</div>
+          </div>
+          <div class="funnel-arrow">
+            <span nz-icon nzType="arrow-right"></span>
+          </div>
+          <div class="funnel-step">
+            <nz-progress
+              [nzPercent]="
+                (funnelStats.reachedCheckout / funnelStats.addedToCart) * 100
+              "
+              nzType="circle"
+              [nzWidth]="120"
+              [nzFormat]="formatFunnel(funnelStats.reachedCheckout)"
+            ></nz-progress>
+            <div class="funnel-label">Reached Checkout</div>
+          </div>
+          <div class="funnel-arrow">
+            <span nz-icon nzType="arrow-right"></span>
+          </div>
+          <div class="funnel-step">
+            <nz-progress
+              [nzPercent]="
+                (funnelStats.completedPurchase / funnelStats.reachedCheckout) *
+                100
+              "
+              nzType="circle"
+              [nzWidth]="120"
+              [nzFormat]="formatFunnel(funnelStats.completedPurchase)"
+            ></nz-progress>
+            <div class="funnel-label">Purchased</div>
+          </div>
+        </div>
+      </nz-card>
+    </div>
+    <div nz-col [nzXs]="24" [nzMd]="8">
+      <nz-card nzTitle="Recent Activity">
+        <nz-list [nzDataSource]="recentActivity" [nzRenderItem]="activityItem">
+          <ng-template #activityItem let-item>
+            <nz-list-item>
+              <nz-list-item-meta
+                [nzTitle]="item.text"
+                [nzDescription]="item.time"
+                [nzAvatar]="activityAvatar"
+              ></nz-list-item-meta>
+              <ng-template #activityAvatar
+                ><span nz-icon [nzType]="item.icon" class="activity-icon"></span
+              ></ng-template>
+            </nz-list-item>
+          </ng-template>
+        </nz-list>
+      </nz-card>
+    </div>
+  </div>
+</div>

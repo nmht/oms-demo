@@ -1,0 +1,116 @@
+.shops-container {
+  // ── Header ──────────────────────────────────────────────────────────────
+  .shops-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+
+    .header-info {
+      .page-title {
+        font-size: 24px;
+        font-weight: 700;
+        margin: 0 0 4px 0;
+        color: #1a1a1a;
+      }
+
+      .page-subtitle {
+        color: #666;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+    }
+  }
+
+  // ── Filters ──────────────────────────────────────────────────────────────
+  .shops-filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    align-items: center;
+    flex-wrap: wrap;
+
+    .search-group {
+      flex: 1;
+      min-width: 220px;
+      max-width: 400px;
+    }
+  }
+
+  // ── Table ────────────────────────────────────────────────────────────────
+  .shops-table {
+    .shop-row {
+      transition: background 0.15s ease;
+
+      &:hover td {
+        background: #f7f9fc;
+      }
+    }
+
+    .row-index {
+      color: #aaa;
+      font-size: 12px;
+    }
+
+    .shop-name-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .shop-avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1677ff 0%, #4096ff 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .shop-name {
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+
+    .shop-code {
+      background: #f0f4ff;
+      color: #1677ff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: 'Courier New', monospace;
+      border: 1px solid #d6e4ff;
+    }
+
+    .platform-name {
+      color: #333;
+      font-size: 13px;
+      font-weight: 500;
+      max-width: 200px;
+      display: inline-block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .shops-container {
+    .shops-filters {
+      .search-group {
+        max-width: 100%;
+      }
+    }
+  }
+}

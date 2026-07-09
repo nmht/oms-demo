@@ -1,0 +1,66 @@
+<div class="login-page">
+  <div class="left-panel"></div>
+  <div class="right-panel">
+    <div class="login-card">
+      <div class="login-header">
+        <img
+          src="/logobrand-sub.png"
+          alt="Tegasus Store Logo"
+          class="login-logo"
+        />
+        <p>Sign in to your account</p>
+      </div>
+
+      <form
+        nz-form
+        [formGroup]="loginForm"
+        (ngSubmit)="onSubmit()"
+        class="login-form"
+      >
+        <nz-form-item>
+          <nz-form-label [nzSpan]="24" nzRequired>Email</nz-form-label>
+          <nz-form-control nzErrorTip="Please enter a valid email address">
+            <nz-input-group nzPrefixIcon="mail">
+              <input
+                type="email"
+                nz-input
+                formControlName="email"
+                placeholder="Enter your email"
+              />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label [nzSpan]="24" nzRequired>Password</nz-form-label>
+          <nz-form-control nzErrorTip="Password must be at least 6 characters">
+            <nz-input-group nzPrefixIcon="lock">
+              <input
+                type="password"
+                nz-input
+                formControlName="password"
+                placeholder="Enter your password"
+              />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-control>
+            <button
+              nz-button
+              nzType="primary"
+              nzSize="large"
+              nzBlock
+              [nzLoading]="isLoading"
+              [disabled]="loginForm.invalid"
+            >
+              <span nz-icon nzType="login" nzTheme="outline"></span>
+              Sign In
+            </button>
+          </nz-form-control>
+        </nz-form-item>
+      </form>
+    </div>
+  </div>
+</div>

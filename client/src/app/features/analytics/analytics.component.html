@@ -1,0 +1,75 @@
+<div class="page-container">
+  <h1 class="page-header">Store Analytics</h1>
+
+  <!-- KPI Cards -->
+  <div nz-row [nzGutter]="[16, 16]">
+    <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="6">
+      <nz-card>
+        <nz-statistic [nzValue]="(revenueToday | number : '1.2-2') ?? '0.00'" [nzTitle]="'Today\'s Revenue'" [nzPrefix]="'$'"></nz-statistic>
+      </nz-card>
+    </div>
+    <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="6">
+      <nz-card>
+        <nz-statistic [nzValue]="(ordersToday | number) ?? 0" [nzTitle]="'Today\'s Orders'"></nz-statistic>
+      </nz-card>
+    </div>
+    <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="6">
+      <nz-card>
+        <nz-statistic [nzValue]="(sessionsToday | number) ?? 0" [nzTitle]="'Today\'s Sessions'"></nz-statistic>
+      </nz-card>
+    </div>
+    <div nz-col [nzXs]="24" [nzSm]="12" [nzMd]="6">
+      <nz-card>
+        <nz-statistic [nzValue]="(conversionRate | number : '1.2-2') ?? '0.00'" [nzTitle]="'Conversion Rate'" [nzSuffix]="'%'"></nz-statistic>
+      </nz-card>
+    </div>
+  </div>
+
+  <!-- Charts & Data -->
+  <div nz-row [nzGutter]="[16, 16]" style="margin-top: 16px;">
+    <div nz-col [nzXs]="24" [nzLg]="16">
+      <nz-card nzTitle="Top Selling Products">
+        <nz-table #topProductsTable [nzData]="topProducts" [nzShowPagination]="false">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Units Sold</th>
+              <th>Revenue</th>
+              <th>24h Growth</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let product of topProductsTable.data">
+              <td>
+                <strong>{{ product.name }}</strong>
+                <div class="product-sku">{{ product.sku }}</div>
+              </td>
+              <td>{{ product.units }}</td>
+              <td>${{ product.revenue | number : '1.2-2' }}</td>
+              <td>
+                <nz-tag [nzColor]="product.growth >= 0 ? 'green' : 'red'">
+                  {{ product.growth >= 0 ? '+' : '' }}{{ product.growth }}%
+                </nz-tag>
+              </td>
+            </tr>
+          </tbody>
+        </nz-table>
+      </nz-card>
+    </div>
+    <div nz-col [nzXs]="24" [nzLg]="8">
+      <nz-card nzTitle="Sales by Category" style="margin-bottom: 16px;">
+        <div *ngFor="let cat of categorySales" class="progress-bar-item">
+          <span>{{ cat.name }}</span>
+          <nz-progress [nzPercent]="cat.percent" [nzStrokeColor]="cat.color" [nzShowInfo]="false"></nz-progress>
+        </div>
+      </nz-card>
+      <nz-card nzTitle="Traffic Sources">
+        <div *ngFor="let source of trafficSources" class="progress-bar-item">
+          <span>{{ source.name }}</span>
+          <nz-progress [nzPercent]="source.percent" [nzStrokeColor]="source.color" [nzShowInfo]="false"></nz-progress>
+        </div>
+      </nz-card>
+    </div>
+  </div>
+</div>
+

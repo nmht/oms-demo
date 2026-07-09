@@ -1,0 +1,43 @@
+# docker-compose.ghcr.yml
+# Role: override `build:` with `image:` for deployment from GHCR.
+
+services:
+  api-gateway:
+    image: ghcr.io/your-owner/tegasus-api-gateway:${IMAGE_TAG:-latest}
+
+  service-auth:
+    image: ghcr.io/your-owner/tegasus-service-auth:${IMAGE_TAG:-latest}
+
+  service-system:
+    image: ghcr.io/your-owner/tegasus-service-system:${IMAGE_TAG:-latest}
+
+  service-store:
+    image: ghcr.io/your-owner/tegasus-service-store:${IMAGE_TAG:-latest}
+
+  service-booth:
+    image: ghcr.io/your-owner/tegasus-service-booth:${IMAGE_TAG:-latest}
+
+  service-social:
+    image: ghcr.io/your-owner/tegasus-service-social:${IMAGE_TAG:-latest}
+
+  service-studio:
+    image: ghcr.io/your-owner/tegasus-service-studio:${IMAGE_TAG:-latest}
+
+  service-lab:
+    image: ghcr.io/your-owner/tegasus-service-lab:${IMAGE_TAG:-latest}
+
+  service-delivery:
+    image: ghcr.io/your-owner/tegasus-service-delivery:${IMAGE_TAG:-latest}
+
+  service-inventory:
+    image: ghcr.io/your-owner/tegasus-service-inventory:${IMAGE_TAG:-latest}
+
+  service-payment:
+    image: ghcr.io/your-owner/tegasus-service-payment:${IMAGE_TAG:-latest}
+
+  service-media:
+    image: ghcr.io/your-owner/tegasus-service-media:${IMAGE_TAG:-latest}
+
+  service-notification:
+    image: ghcr.io/your-owner/tegasus-service-notification:${IMAGE_TAG:-latest}
+
